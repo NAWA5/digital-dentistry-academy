@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b2b">
-<meta name="description" content="أكاديمية طب الأسنان الرقمي: دروس عربية مبسطة خطوة بخطوة في 3Shape Implant Studio وexoplan وDentalCAD Smile Creator وexocad DentalCAD وتصميم بارات الزرعات وVisagiSmile.">
+<meta name="description" content="أكاديمية طب الأسنان الرقمي: دروس عربية مبسطة خطوة بخطوة في 3Shape Implant Studio وexoplan وDentalCAD Smile Creator وexocad DentalCAD وتصميم بارات الزرعات وVisagiSmile وقراءة CBCT والخياطة الجراحية وعلاج الجذور بالروتاري.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="assets/digital-dentistry-icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Digital Dentistry Academy"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Digital Dentistry Academy | أكاديمية طب الأسنان الرقمي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -432,6 +432,27 @@ dialog::backdrop{background:#051c20b8;backdrop-filter:blur(6px)}
  .brand small{display:none}
 }
 </style>
+<style>
+.screening{max-width:940px;margin:auto}
+.screening h1{font-size:clamp(1.35rem,2.5vw,1.92rem);line-height:1.45;margin:6px 0 18px}
+.screening iframe{display:block;width:100%;aspect-ratio:16/9;border:none;border-radius:15px;background:#102b2b}
+.screening .clip-meta{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.clip-meta bdi{font-size:.94rem;color:var(--soft)}
+.clip-meta button,.clip-meta a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-size:.94rem;font-weight:600;padding:4px 2px}
+.clip-meta button{gap:6px}
+.clip-meta button:hover,.clip-meta a:hover{text-decoration:underline}
+.clip-meta a{margin-inline-start:auto}
+#units .row div{min-width:0}
+@media(max-width:620px){.reading.screening{padding:13px}.screening iframe{min-height:200px}.clip-meta bdi{width:100%}.screening .clip-meta{gap:0 10px}.screening .lesson-controls{margin-top:6px}}
+@media(max-width:650px){
+ .filters{display:flex;justify-content:start;gap:4px;flex-wrap:wrap}
+ .filters button{background:#e9f1ed;padding-inline:12px}
+ .dots{max-width:95%;right:12px}
+ .dots .dot{width:24px}
+ .dot[aria-pressed=true]:before{width:20px}
+
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -726,7 +747,8 @@ dialog::backdrop{background:#051c20b8;backdrop-filter:blur(6px)}
     source:guide,lessons,material,showLesson};
 })();
 </script>
-<script src="./player.js?v=31"></script><div class="toast" id="toast" role="status" aria-live="polite"></div><a class="whatsapp-float" href="https://wa.me/967773323161" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب" title="تواصل معنا عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.1A12.6 12.6 0 0 0 5.2 22.2L3.5 28.5l6.5-1.7A12.7 12.7 0 1 0 16 3.1Zm0 22.9c-2 0-4-.5-5.7-1.6l-.4-.2-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26Zm5.7-7.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.4 8.4 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11.5 11.5 0 0 0 4.4 3.8c.6.2 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg></a>
+<script src="./player.js?v=41"></script><div class="toast" id="toast" role="status" aria-live="polite"></div><a class="whatsapp-float" href="https://wa.me/967773323161" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب" title="تواصل معنا عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.1A12.6 12.6 0 0 0 5.2 22.2L3.5 28.5l6.5-1.7A12.7 12.7 0 1 0 16 3.1Zm0 22.9c-2 0-4-.5-5.7-1.6l-.4-.2-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26Zm5.7-7.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.4 8.4 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11.5 11.5 0 0 0 4.4 3.8c.6.2 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg></a>
+<script src="./clinical.js?v=41"></script>
 <script>
 const courses={
 shape:{"id":"shape","title":"3Shape Implant Studio","label":"3SHAPE · IMPLANT STUDIO","image":"assets/implant-studio-learning.png","alt":"رسم توضيحي لتخطيط زرعة ودليل جراحي رقمي","intro":"يتبع هذا المسار ترتيب 3Shape Learning & Support الظاهر في الصور: نظرة عامة، إنشاء طلب، الأدوات والميزات، إدارة الحالة، تصميم الدليل الجراحي، ثم مسار عديمي الأسنان.","source":"https://learn.3shape.com/training/products/implant-studio","lessons":[{"section":"نظرة عامة","title":"مقدمة إلى Implant Studio","goal":"تعرّف أولًا على فكرة البرنامج وتسلسل العمل قبل فتح الأدوات.","prep":"هذا درس تعريفي؛ لا تحتاج إلى ملفات حالة بعد.","steps":["شاهد الفيديو كاملًا لتكوين صورة عن أقسام البرنامج.","دوّن الكلمات التي ستظهر في بقية المسار: الحالة، المسح، CT، التخطيط، والدليل.","ارجع إلى هذا الدرس عند الحاجة لفهم مكان كل مرحلة في سير العمل."],"check":"تستطيع وصف المسار العام من تجهيز الحالة إلى حفظ المخرجات.","video":"Q-8Qnf2fXWk","videoTitle":"مقدمة واستيراد البيانات في 3Shape Implant Studio — Magic Cloud","videoSource":"magiccloud"},{"section":"إنشاء طلب","title":"إنشاء طلب جديد في Implant Studio","goal":"أنشئ حالة تدريبية مرتبة واختر نوع الإجراء والأسنان قبل إدخال الملفات.","prep":"استخدم مثالًا تدريبيًا مجهول الهوية، واحتفظ بنسخة من الملفات الأصلية.","steps":["شاهد الفيديو لتتعرف على خانات نموذج الطلب.","اختر الفك ونوع الحالة والأسنان المطلوبة وفق سيناريو التدريب، ولا تملأ بيانات مريض حقيقي.","احفظ الطلب باسم واضح يميز التمرين وتاريخه."],"check":"أصبح لديك طلب محفوظ ومحدد قبل استيراد المسح.","video":"f5weHjfMXEs","videoTitle":"Creating an order in Implant Studio — 3Shape Training Videos","videoSource":""},{"section":"الأدوات والميزات","title":"استيراد المسح من TRIOS أو ماسح داخل الفم","goal":"أضف المسح السطحي إلى الحالة الصحيحة وتأكد من ظهوره قبل متابعة التصميم.","prep":"جهّز ملف مسح تدريبي أو اربط TRIOS إذا كان متاحًا في بيئة التدريب.","steps":["شاهد الفيديو لتتعرف على خيارات إدخال المسح من TRIOS أو ماسح آخر.","استورد الملف إلى الفك المناسب، وتأكد من اتجاهه واكتمال سطح الأسنان.","إذا غاب جزء من المسح، أعد الاستيراد من المصدر ولا تكمل على بيانات ناقصة."],"check":"يظهر المسح السطحي في الفك الصحيح وبلا أجزاء مفقودة.","video":"SXGel1SuE_g","videoTitle":"Importing scans from TRIOS or other intraoral scanners in Implant Studio","videoSource":""},{"section":"الأدوات والميزات","title":"إزالة الأسنان من المسح السطحي","goal":"تعرّف على أداة إزالة الأسنان من المسح في التمرين الرقمي.","prep":"استخدم نسخة من ملف تدريب، ولا تعدّل الملف الأصلي.","steps":["شاهد الفيديو لتتعرف على تحديد الأسنان المراد إزالتها.","نفّذ الخطوات على حالة تدريبية فقط، وراقب حدود المنطقة قبل اعتماد التغيير.","قارن المسح قبل التعديل وبعده للتأكد من فهم أثر الأداة."],"check":"تستطيع تحديد موضع الأداة وشرح ما تغير في المسح.","video":"fl2UNtpw14k","videoTitle":"Removing teeth from a surface scan in Implant Studio","videoSource":""},{"section":"الأدوات والميزات","title":"وضع تاج افتراضي للمساعدة في التخطيط","goal":"افهم كيف يضيف التاج الافتراضي تصورًا ترميميًا إلى حالة التخطيط.","prep":"حالة تعليمية مفتوحة ومسح سطحي واضح.","steps":["شاهد الفيديو للتعرف على موضع أداة التاج الافتراضي.","ضع تاجًا تجريبيًا على النموذج، ثم راجع حجمه واتجاهه في العرض.","استخدمه لفهم العلاقة بين الترميم والتخطيط، لا لاختيار علاج لمريض."],"check":"تعرف مكان أداة التاج وكيفية مراجعته بصريًا في النموذج.","video":"GD3vMfhyULo","videoTitle":"إضافة وإزالة التيجان في 3Shape Implant Studio — Magic Cloud","videoSource":"magiccloud"},{"section":"الأدوات والميزات","title":"قصّ بيانات CBCT","goal":"تعلّم طريقة قص حجم CBCT للتركيز على المنطقة المطلوبة في العرض.","prep":"مجموعة DICOM تدريبية مكتملة، واحتفظ بنسخة غير مقصوصة.","steps":["شاهد الفيديو قبل التجربة لتتعرف على أدوات القص.","حدّد حدودًا مناسبة للعرض من دون حذف معلومات تحتاجها بقية الحالة.","تأكد من بقاء المنطقة التشريحية المطلوبة ظاهرة في المقاطع."],"check":"تستطيع قص العرض مع الحفاظ على الجزء اللازم لمراجعة الحالة.","video":"JNzfg4nGRmg","videoTitle":"Cropping CBCT scans in Implant Studio","videoSource":""},{"section":"الأدوات والميزات","title":"ضبط المنحنى البانورامي","goal":"تعرّف على ضبط المنحنى الذي يحدد مسار المقاطع البانورامية.","prep":"ملف CBCT تدريبي يظهر الفك بوضوح.","steps":["شاهد الفيديو ولاحظ نقاط التحكم على مسار الفك.","حرّك النقاط تدريجيًا ليتبع المنحنى القوس السني في المثال.","راجع المقاطع الناتجة وعدّل المسار إذا ابتعد عن الفك."],"check":"يمر المنحنى حول الفك وتظهر المقاطع باتجاه مفهوم.","video":"BUkyV_iCQRk","videoTitle":"Setting the panoramic curve in Implant Studio","videoSource":""},{"section":"الأدوات والميزات","title":"مواءمة المسح مع بيانات الحالة","goal":"افهم كيف تُراجع مطابقة المسح السطحي مع CBCT.","prep":"بيانات الحالة مستوردة؛ قد تختلف طريقة المواءمة بحسب نوع الحالة وإصدار البرنامج.","steps":["شاهد الفيديو لتتعرف على أداة Aligning scans.","راجع التطابق في أكثر من موضع ومن زاوية، ولا تعتمد على نقطة واحدة.","إذا لاحظت انزياحًا، أعد المواءمة وفق دليل البرنامج قبل الانتقال."],"check":"تستطيع اكتشاف الانزياح الواضح وتعرف متى تتوقف للمراجعة.","video":"xV5RLGHGUpc","videoTitle":"مواءمة المسوح وتتبع العصب في 3Shape Implant Studio — Magic Cloud","videoSource":"magiccloud"},{"section":"الأدوات والميزات","title":"تحديد مسار العصب الفكي السفلي","goal":"تعرّف على أداة رسم مسار العصب ومراجعته في المقاطع.","prep":"استخدم CBCT تدريبيًا واضحًا. تحديد البنى التشريحية يتطلب مراجعة مختص مؤهل.","steps":["شاهد الفيديو لتتعرف على العرض البانورامي والمقاطع المستخدمة.","لاحظ طريقة تحديد المسار في المثال، وافحص ظهوره من أكثر من منظور.","لا تستخدم تمرين المنصة لتحديد مسار عصب لمريض أو لاتخاذ قرار علاجي."],"check":"تفهم وظيفة الأداة وأهمية التحقق من المسار بمراجعة مختصة.","video":"czRMjqyWKfs","videoTitle":"Defining the mandibular nerve in Implant Studio","videoSource":""},{"section":"الأدوات والميزات","title":"التخطيط ووضع الزرعات في البرنامج","goal":"تعرّف على واجهة التخطيط وكيفية مراجعة موضع الزرعة في المقاطع.","prep":"حالة تدريبية مواءمتها معروضة للمراجعة. الدرس يشرح البرنامج ولا يحدد موضعًا علاجيًا.","steps":["شاهد الفيديو للتعرف على فتح مكتبة الزرعات وأدوات التحريك.","راقب الزرعة في العرض ثلاثي الأبعاد وفي المقاطع المختلفة.","جرّب تحريكها على نموذج تدريبي ثم راجع التنبيهات ولا تعتمد نتيجة تجريبية سريريًا."],"check":"تستطيع التنقل بين العرض والمقاطع ومعرفة مكان أدوات التخطيط.","video":"CExc4C0pptI","videoTitle":"Planning and placing implants in Implant Studio","videoSource":""},{"section":"إدارة الحالة","title":"اعتماد الحالة","goal":"تعرّف على مراجعة الحالة قبل اعتمادها ضمن مسار العمل.","prep":"حالة تدريبية أُكملت خطواتها، وليست حالة مريض.","steps":["شاهد الفيديو لترى أين تظهر حالة الاعتماد في البرنامج.","راجع اكتمال الملفات والتنبيهات والمخرجات المطلوبة في المثال.","اعتمد الحالة التدريبية بعد المراجعة، مع ترك القرارات السريرية للمختص."],"check":"تعرف ما الذي يجب مراجعته قبل اعتماد الحالة في سير العمل.","video":"sse9AiqCwJE","videoTitle":"Approving a case in Implant Studio","videoSource":""},{"section":"إدارة الحالة","title":"إرسال الحالة إلى المختبر","goal":"تعرّف على خيار إرسال ملف الحالة للجهة المختبرية في المثال.","prep":"تدرب على ملف غير حقيقي، ولا ترسل بيانات مريض أو ملفات خاصة.","steps":["شاهد الفيديو لتتعرف على زر الإرسال ومتطلباته.","راجع الوجهة والمرفقات وحالة الاتصال قبل تنفيذ الإرسال في بيئة تدريب.","احتفظ بملاحظة عن حالة الطلب بعد الإرسال."],"check":"تعرف أين تراجع حالة إرسال الملف وما الذي يلزم قبلها.","video":"l-jI5NY1u-8","videoTitle":"Sending a case to the lab in Implant Studio","videoSource":""},{"section":"إدارة الحالة","title":"حفظ الحالة وتصدير الملفات","goal":"تعلم حفظ العمل ومعرفة مكان الملفات التي يخرجها البرنامج.","prep":"تأكد أن المسار المستخدم للتصدير مجلد تدريب محلي.","steps":["شاهد الفيديو للتعرف على الحفظ والتصدير.","احفظ نسخة قابلة للمراجعة ثم صدّر المخرجات التي يوضحها المثال.","أعد فتح المجلد وتأكد من وجود الملفات وتسمية واضحة لها."],"check":"الحالة محفوظة والمخرجات موجودة في المجلد الذي اخترته.","video":"iqEqvdArIZE","videoTitle":"Saving and exporting a case in Implant Studio","videoSource":""},{"section":"تصميم الأدلة الجراحية","title":"تصميم دليل جراحي","goal":"استكشف ترتيب أدوات تصميم الدليل الجراحي داخل البرنامج.","prep":"استخدم ملف تخطيط تدريبيًا ومكتبات متوافقة مع إصدارك.","steps":["شاهد الفيديو للتعرف على بداية خطوة تصميم الدليل.","لاحظ خيارات دعم الدليل ومكان الأكمام وحدوده.","راجع التنبيهات والتوافق مع مكونات التدريب قبل حفظ نسخة التصميم."],"check":"تستطيع تحديد مكونات الدليل وأين تُراجع إعداداته.","video":"3Alut3SXfjc","videoTitle":"Designing a surgical guide in Implant Studio","videoSource":""},{"section":"تصميم الأدلة الجراحية","title":"طباعة الدليل الجراحي داخل المختبر","goal":"تعرّف على مرحلة تجهيز ملف الدليل للطباعة ومراجعة خطواتها.","prep":"ملف تدريب فقط؛ إعدادات الطابعة والمادة تتبع دليل الشركة المصنّعة.","steps":["شاهد الفيديو للتعرف على التسلسل العام للطباعة.","لاحظ أن إعداد التصنيع خطوة منفصلة عن تصميم الدليل.","راجع متطلبات المادة والمعالجة اللاحقة مع مسؤول الطباعة المختص."],"check":"تفهم أن ملف التصميم لا يصبح دليلًا جاهزًا للاستخدام بمجرد تصديره.","video":"RzMADPnYF1w","videoTitle":"Printing a surgical guide in-house in Implant Studio","videoSource":""},{"section":"علاج عديمي الأسنان بدليل مدعوم بالأنسجة","title":"إعداد حالة عديم الأسنان واستيراد المسوح","goal":"ابدأ بمسار الحالة عديمة الأسنان وتعرّف على مدخلات المسح اللازمة.","prep":"استخدم ملفًا تدريبيًا مجهول الهوية، وتحقق من نوع الدليل المدعوم في نسختك.","steps":["شاهد الفيديو لتتعرف على تجهيز الحالة واستيراد المسوح.","راجع أن ملفات المسح تخص الفك الصحيح وأن كل مجموعة مكتملة.","احفظ نسخة تدريبية قبل الانتقال إلى قص البيانات."],"check":"تعرف ملفات الحالة المطلوبة للمثال وكيفية إدخالها.","video":"yJwg-l4qv7o","videoTitle":"Setting up case and importing scans for edentulous patients in Implant Studio","videoSource":""},{"section":"علاج عديمي الأسنان بدليل مدعوم بالأنسجة","title":"قصّ المسوح وضبط المنحنى البانورامي","goal":"تعلّم كيف تجهز المسح والمنحنى لمسار الحالة عديمة الأسنان.","prep":"بيانات تدريبية مكتملة من الدرس السابق.","steps":["شاهد الفيديو لتتعرف على ترتيب القص وضبط المنحنى.","اضبط العرض حتى يبقى الفك المطلوب ظاهرًا.","راجع المقاطع بعد القص وتأكد أن المنحنى يتبع شكل القوس."],"check":"المنحنى والمقاطع واضحان على طول الفك في المثال.","video":"ty8yx--9Bk4","videoTitle":"Cropping scans and setting the panoramic curve in Implant Studio","videoSource":""},{"section":"علاج عديمي الأسنان بدليل مدعوم بالأنسجة","title":"مواءمة المسوح باستخدام العلامات الظليلة","goal":"افهم كيف تساعد العلامات الظليلة في مواءمة المسوح في هذا المسار.","prep":"استخدم الحالة التدريبية ذات العلامات الظليلة المعدة لهذا الفيديو.","steps":["شاهد الفيديو ولاحظ مواضع العلامات التي يستخدمها المثال.","راجع تطابق المسح مع CBCT حول أكثر من علامة.","أعد الخطوة إذا ظهر انزياح، ثم افحص النتيجة في المقاطع."],"check":"المسحان متطابقان بصريًا حول العلامات في المثال.","video":"gV1WYjy-YKI","videoTitle":"Aligning the scans using radiopaque markers in Implant Studio","videoSource":""},{"section":"علاج عديمي الأسنان بدليل مدعوم بالأنسجة","title":"تخطيط ووضع الزرعات لعديمي الأسنان","goal":"تعرّف على شاشة التخطيط الخاصة بالحالات عديمة الأسنان.","prep":"مواءمة تدريبية تمت مراجعتها. لا تستخدم الشرح لاتخاذ قرار علاجي.","steps":["شاهد الفيديو للتعرف على انتقال الحالة إلى تخطيط الزرعات.","راقب علاقة الزرعات الافتراضية بالنموذج والمقاطع.","استخدم سيناريو تدريبيًا فقط، واطلب مراجعة مختص لأي حالة سريرية."],"check":"تستطيع شرح ترتيب أدوات التخطيط في مثال الفك عديم الأسنان.","video":"khb0kHSKJu4","videoTitle":"Planning and placing implants for edentulous patients in Implant Studio","videoSource":""},{"section":"الأدلة النظرية · ملفات PDF","title":"إعداد الحالة واستيراد المسوح","goal":"يفصّل الدليل بداية الحالة: اختيار المريض، إنشاء طلب جديد، تحديد الأسنان والاستطباب، ثم استيراد المسوح اللازمة. يوضح أن بيانات TRIOS تدخل ضمن سير عملها بدل استيراد ملفات منفصلة.","prep":"هذا الدليل الرسمي للتعلّم على البرنامج؛ راجع إصدار البرنامج ومتطلبات الحالة قبل تطبيق الخطوات.","steps":["ابدأ بحالة تدريبية مجهولة الهوية وحدد الملفات المتوقعة قبل فتح البرنامج.","اتبع تسلسل الدليل من إنشاء الحالة إلى اختيار Implant Planning وSurgical Guide.","تحقق من الفك والملف قبل الانتقال إلى التخطيط."],"check":"تستطيع شرح ترتيب إنشاء الحالة ومكان إدخال المسوح.","pdfTitle":"Setting up a case and Import Scans HTG","pdfUrl":"https://3shape.widen.net/view/pdf/qletmgcpl7/Setting-up-a-case-and-Import-Scans-HTG.pdf?t.download=true&u=0vknty","pdfSource":"https://learn.3shape.com/en/training/printable-materials?targetElementId=implant-studio"},{"section":"الأدلة النظرية · ملفات PDF","title":"إزالة الأسنان من المسح السطحي","goal":"يشرح الدليل تحديد جزء من سطح المسح وإزالته عند الحاجة في تمرين التخطيط، مع إمكانية تعديل حدود المنطقة بعد ذلك.","prep":"هذا الدليل الرسمي للتعلّم على البرنامج؛ راجع إصدار البرنامج ومتطلبات الحالة قبل تطبيق الخطوات.","steps":["افتح نسخة تدريبية من المسح وانتقل إلى خطوة الإعداد المناسبة.","حدّد المنطقة حول السن باستخدام أداة التحديد الموضحة في الدليل.","راجع حدود المنطقة والسطح بعد الإزالة قبل متابعة العمل."],"check":"تستطيع وصف طريقة تحديد السن ومراجعة سطح المسح بعد التعديل.","pdfTitle":"Removing teeth from a surface scan HTG","pdfUrl":"https://3shape.widen.net/view/pdf/mx9ndpzvfd/Removing-teeth-from-a-surface-scan-HTG.pdf?t.download=true&u=0vknty","pdfSource":"https://learn.3shape.com/en/training/printable-materials?targetElementId=implant-studio"},{"section":"الأدلة النظرية · ملفات PDF","title":"طباعة الدليل الجراحي داخل المختبر","goal":"يعرض الدليل سير إخراج دليل جراحي للطباعة الداخلية: اختيار جهاز الطباعة والمادة، الانتقال إلى التصنيع، ومراجعة إعدادات المهمة.","prep":"هذا الدليل الرسمي للتعلّم على البرنامج؛ راجع إصدار البرنامج ومتطلبات الحالة قبل تطبيق الخطوات.","steps":["راجع توافق الطابعة والمادة مع تعليمات الشركة المصنعة قبل بدء التمرين.","اتبع خطوات إعداد المهمة كما تظهر في الدليل، ثم راجع إعدادات الطباعة.","افحص الملف النهائي على نموذج تدريبي قبل اعتماده للإنتاج."],"check":"تتعرف إلى انتقال التصميم من مرحلة الاعتماد إلى إعداد الطباعة ومراجعة المخرجات.","pdfTitle":"Printing a surgical guide in-house HTG","pdfUrl":"https://3shape.widen.net/view/pdf/yqhxnkgsll/Printing-a-surgical-guide-in--house-HTG.pdf?t.download=true&u=0vknty","pdfSource":"https://learn.3shape.com/en/training/printable-materials?targetElementId=implant-studio"},{"section":"الأدلة النظرية · ملفات PDF","title":"تخطيط الزرعات ووضعها","goal":"يشرح الدليل إضافة زرعة من المكتبة المتاحة، اختيار النوع والأبعاد، ثم مراجعة موضعها واتجاهها في واجهات العرض المختلفة.","prep":"هذا الدليل الرسمي للتعلّم على البرنامج؛ راجع إصدار البرنامج ومتطلبات الحالة قبل تطبيق الخطوات.","steps":["افتح نموذجًا تدريبيًا بخطة مراجَعة واطّلع على مكتبات الزرعات المتاحة.","تدرّب على إضافة زرعة وملاحظة تموضعها بالنسبة إلى الترميم الافتراضي.","افحص المحاور والمقاطع وراجع النتيجة مع مختص مؤهل قبل أي استخدام سريري."],"check":"تستطيع تتبع خطوات إضافة الزرعة ومراجعة موضعها داخل البرنامج.","pdfTitle":"Planning and placing implants HTG","pdfUrl":"https://3shape.widen.net/view/pdf/fkorl4enkh/Planning-and-placing-implants-HTG.pdf?t.download=true&u=0vknty","pdfSource":"https://learn.3shape.com/en/training/printable-materials?targetElementId=implant-studio"},{"section":"الأدلة النظرية · ملفات PDF","title":"التاج الافتراضي وأدوات تصميم التشريح","goal":"يقدّم الدليل طريقة وضع تاج افتراضي من المكتبة، واستخدام أدوات التصميم والمعاينة لتعديل الشكل وفهم علاقته بالأسنان المجاورة.","prep":"هذا الدليل الرسمي للتعلّم على البرنامج؛ راجع إصدار البرنامج ومتطلبات الحالة قبل تطبيق الخطوات.","steps":["اختر تاجًا افتراضيًا مناسبًا لملف التدريب من مكتبة الأسنان.","ضع التاج في الموضع المقترح، ثم تعرّف على أدوات تعديل الحجم والشكل.","راجع التماس والتناسق بصريًا من أكثر من اتجاه قبل الانتقال للخطوة التالية."],"check":"تستطيع استخدام التاج الافتراضي كمرجع تصميمي داخل تمرين Implant Studio.","pdfTitle":"Placing a virtual crown and using the anatomy design tools HTG","pdfUrl":"https://3shape.widen.net/view/pdf/gjkw3wmp1r/Placing-a-virtual-crown-and-using-the-anatomy-design-tools-HTG.pdf?t.download=true&u=0vknty","pdfSource":"https://learn.3shape.com/en/training/printable-materials?targetElementId=implant-studio"},{"section":"الأدلة النظرية · ملفات PDF","title":"سير عمل الفك السفلي عديم الأسنان","goal":"يشرح الدليل إعداد حالة عديم الأسنان للفك السفلي باستخدام بروتوكول المسح المزدوج، وإدخال بيانات الطقم وCT، ثم تعريف العناصر المطلوبة لمسار التخطيط.","prep":"هذا الدليل الرسمي للتعلّم على البرنامج؛ راجع إصدار البرنامج ومتطلبات الحالة قبل تطبيق الخطوات.","steps":["راجع قائمة الملفات المطلوبة لحالة التدريب، ومنها مسح الطقم وبيانات CT.","اتبع ترتيب إنشاء الحالة والاستيراد الوارد في الدليل، مع التأكد من اختيار الفك السفلي.","تعرف إلى المراحل الإضافية مثل تحديد العصب ومواقع التثبيت وفق بروتوكول الحالة."],"check":"تستطيع وصف الاختلافات الأساسية في تجهيز حالة فك سفلي عديم الأسنان.","pdfTitle":"Performing the workflow for an Edentulous Case in the Lower Jaw HTG","pdfUrl":"https://3shape.widen.net/view/pdf/kge5znrjgz/Performing-the-workflow-for-an-Edentulous-Case-in-the-Lower-Jaw-HTG.pdf?t.download=true&u=0vknty","pdfSource":"https://learn.3shape.com/en/training/printable-materials?targetElementId=implant-studio"},{"section":"الأدلة النظرية · ملفات PDF","title":"سير عمل الدليل المدعوم بالعظم","goal":"يعرّف الدليل بمسار تخطيط وتصميم دليل مدعوم بالعظم للحالات التي يناسبها هذا النوع، بدءًا من تجهيز الحالة حتى فحص التصميم.","prep":"هذا الدليل الرسمي للتعلّم على البرنامج؛ راجع إصدار البرنامج ومتطلبات الحالة قبل تطبيق الخطوات.","steps":["ابدأ بملفات تدريب لحالة عديمة الأسنان وراجع اكتمال بيانات التصوير.","تتبّع مراحل إعداد تصميم الدليل المدعوم بالعظم كما في ملف 3Shape.","راجع سطح الارتكاز والملاءمة والمخرجات مع المختص المسؤول قبل الطباعة."],"check":"تستطيع تمييز هذا المسار عن تصميم الدليل ذي الدعم السني أو النسيجي.","pdfTitle":"Performing the workflow for a bone supported guide HTG","pdfUrl":"https://3shape.widen.net/view/pdf/zwcrd1flsc/Performing-the-workflow-for-a-bone-supported-guide-HTG.pdf?t.download=true&u=0vknty","pdfSource":"https://learn.3shape.com/en/training/printable-materials?targetElementId=implant-studio"},{"section":"الأدلة النظرية · ملفات PDF","title":"سير عمل التاج المثبّت بالبرغي","goal":"يستعرض الدليل المراحل التعليمية لبناء تاج مثبت بالبرغي داخل Implant Studio، من تهيئة الطلب إلى مراجعة التصميم ومخرجاته.","prep":"هذا الدليل الرسمي للتعلّم على البرنامج؛ راجع إصدار البرنامج ومتطلبات الحالة قبل تطبيق الخطوات.","steps":["اقرأ متطلبات الحالة والمكونات اللازمة قبل فتح المثال.","تابع مراحل التصميم الواردة في الدليل ودوّن نقاط المراجعة الخاصة بالترميم المثبت بالبرغي.","افحص الملف النهائي وإعدادات الإخراج على مثال تدريبي قبل إرساله للتصنيع."],"check":"تستطيع تلخيص المراحل التي يمر بها تصميم تاج مثبت بالبرغي ومراجعة ملفه.","pdfTitle":"Performing a screw retained crown workflow in Implant Studio HTG","pdfUrl":"https://3shape.widen.net/view/pdf/2gdh082grz/Performing-a-screw-retained-crown-workflow-in-Implant-Studio-HTG.pdf?t.download=true&u=0vknty","pdfSource":"https://learn.3shape.com/en/training/printable-materials?targetElementId=implant-studio"}]},
@@ -783,26 +805,56 @@ $('#expandVideo').innerHTML=icon('expand');
 $('#closeVideo').innerHTML=icon('close');
 $('#closeVideo').setAttribute('aria-label','إغلاق الفيديو');
 $('#year').textContent=new Date().getFullYear();
+const clinics=window.clinicalCourses;
+for(const [id,item] of Object.entries(clinics)){
+ courses[id]=item;details[id]=item;
+}
+const courseNumber=k=>courses[k].num||keys.indexOf(k)+1;
+function movie(c,l){
+ const params=new URLSearchParams({hl:'ar',playsinline:1,rel:0,cc_lang_pref:'ar',cc_load_policy:1});
+ if(l.start)params.set('start',l.start);
+ if(l.end)params.set('end',l.end);
+ const src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(l.video)+'?'+params;
+ const direct='https://www.youtube.com/watch?v='+encodeURIComponent(l.video)+(l.start?'&t='+l.start+'s':'');
+ return `<article class="reading screening"><div class="tag">${esc(l.section)}</div>
+ <h1>${esc(l.title)}</h1>
+ <iframe src="${esc(src)}" title="${esc(l.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <div class="clip-meta"><bdi>${esc(l.videoTitle)}</bdi><button id="ccHelp"><svg aria-hidden="true" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="22" height="16" rx="4"/><path d="M10 8a3 3 0 1 0 0 4m9-4a3 3 0 1 0 0 4"/></svg>خيارات الترجمة</button><a href="${esc(direct)}" target="_blank" rel="noopener">فتح في نافذة مستقلة</a></div>`;
+}
 const keys=Object.keys(courses),main=$('#main'),panel=$('#panel'),body=$('#panelBody');
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pad=i=>String(i).padStart(2,'0');
 const slug=k=>({bars:'implant-bar',visagi:'visagismile'}[k]||k);
-const url=(k,i)=>'#'+slug(k)+(i==null?'':'/'+(i+1));
-const label=k=>({shape:'3Shape Implant Studio',exoplan:'exoplan',smile:'DentalCAD · Smile Creator',exocad:'exocad DentalCAD',bars:'Exocad Implant Bar Design',visagi:'VisagiSmile'}[k]);
+const url=(k,i)=>'#'+slug(k)+(i==null?'':'/'+(clinics[k]?.lessons[i]?.number??i+1));
+const label=k=>clinics[k]?.label||({shape:'3Shape Implant Studio',exoplan:'exoplan',smile:'DentalCAD · Smile Creator',exocad:'exocad DentalCAD',bars:'Exocad Implant Bar Design',visagi:'VisagiSmile'}[k]);
 const pitch=[
  ['من صور الحالة إلى الدليل الجراحي','تعلّم مواءمة المسح مع صور CBCT، ثم خطّط للزرعة وصمّم الدليل الجراحي في Implant Studio.'],
  ['خطّط لموضع الزرعة في exoplan','اجمع بيانات المسح والأشعة في مشروع واحد، وراجع مسار الزرعة قبل تصميم الدليل.'],
  ['من صورة الوجه إلى تصميم الابتسامة','حاذِ الصورة مع المسح، وارسم خطوط الابتسامة في Smile Creator ثم عاين النتيجة.'],
  ['صمّم أول تاج رقمي في DentalCAD','ابدأ بتسجيل الحالة في DentalDB، ثم انتقل إلى تصميم التاج والجسر ومراجعة الملف.'],
  ['صمّم بار الزرعات خطوة بخطوة','قارن أشكال المقاطع في exocad، واضبط محور الإدخال ومواضع الملحقات.'],
- ['كيف يتغيّر شكل الابتسامة؟','جرّب تحريك خط المنتصف وتعديل طول القواطع واستدارة زواياها في تمرين VisagiSmile التفاعلي.']
+ ['كيف يتغيّر شكل الابتسامة؟','جرّب تحريك خط المنتصف وتعديل طول القواطع واستدارة زواياها في تمرين VisagiSmile التفاعلي.'],
+ ['اقرأ المقاطع من ثلاث زوايا','تتبّع مسار القنوات وراجع علاقة جذور الأسنان بالبنى المجاورة على عارض CBCT.'],
+ ['اختر الغرزة المناسبة','شاهد بالفيديو كيف تختلف الغرزة المتقطعة عن المستمرة والفراشية، وتابع طريقة تثبيت العقدة.'],
+ ['من التشخيص إلى حشو القنوات','شاهد مراحل العزل وتحضير القنوات بالروتاري والإرواء والحشو، ثم تابع حالات إعادة المعالجة.']
 ];
-const groups=['الكل','زراعة الأسنان','تصميم الابتسامة','التركيبات'],categories=[1,1,2,3,3,2];
+const groups=['الكل','زراعة الأسنان','تصميم الابتسامة','التركيبات','المهارات السريرية'],categories=[1,1,2,3,3,2,4,4,4];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 const progressKey='dd-academy-progress',completed={},stored=load(progressKey,{});
-for(const k of keys)completed[k]=courses[k].lessons.map((_,i)=>i).filter(i=>Array.isArray(stored[k])&&stored[k].includes(i));
+for(const k of keys)completed[k]=courses[k].lessons.map((_,i)=>i).filter(i=>Array.isArray(stored[k])&&stored[k].includes(stableIndex(k,i)));
+function stableIndex(k,i){return clinics[k]?courses[k].lessons[i].number-1:i}
+function writeProgress(changed){
+ const saved=load(progressKey,{});
+ saved[changed]=completed[changed].map(i=>stableIndex(changed,i));
+ if(clinics[changed]){
+  const inactive=(Array.isArray(stored[changed])?stored[changed]:[]).filter(i=>!courses[changed].lessons.some(l=>l.number===i+1));
+  saved[changed].push(...inactive);
+ }
+ return save(progressKey,saved);
+}
 let last=load('dd-last-lesson',null);
+if(clinics[last?.k])last.i=courses[last.k].lessons.findIndex(l=>l.number===last.i+1);
 if(!keys.includes(last?.k)||!Number.isInteger(last.i)||!courses[last.k].lessons[last.i])last=null;
 const done=(k,i)=>completed[k].includes(i);
 const percent=k=>Math.round(completed[k].length*100/courses[k].lessons.length);
@@ -849,10 +901,10 @@ function home(){
  <div class="cards">${keys.map((k,i)=>{
  const c=courses[k],info=details[k];
  return `<a class="card" data-course-id="${k}" data-access-model="individual" href="${url(k)}" ${category&&categories[i]!==category?'hidden':''}>
- <div class="cover">${pic(k,i>2)}<span dir="ltr">COURSE ${pad(i+1)}</span></div>
+ <div class="cover">${pic(k,i>2)}<span dir="ltr">COURSE ${pad(courseNumber(k))}</span></div>
  <div class="text"><h2><bdi>${info.title}</bdi></h2><p>${info.desc}</p></div>
  ${completed[k].length?meter(k):''}
- <div class="card-foot"><span>${icon('book')}${completed[k].length?count(k)+' مكتمل':c.lessons.length+' '+(c.lessons.length===10?'دروس':'درسًا')}</span><strong>عرض الكورس</strong></div></a>`
+ <div class="card-foot"><span>${icon('book')}${completed[k].length?count(k)+' مكتمل':c.lessons.length+' '+(c.lessons.length<=10?'دروس':'درسًا')}</span><strong>عرض الكورس</strong></div></a>`
  }).join('')}</div></section>`;
  carousel();
  document.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{
@@ -882,7 +934,7 @@ function course(k){
  const c=courses[k],units=[...new Set(c.lessons.map(l=>l.section))];
  if(listKey!==k){query='';collapsed.clear();listKey=k}
  const resume=last?.k===k?last.i:c.lessons.findIndex((_,i)=>!done(k,i));
- main.innerHTML=`<div class="trail"><a href="#programs">${icon('grid')}جميع الكورسات</a><span dir="ltr">COURSE ${pad(keys.indexOf(k)+1)}</span></div>
+ main.innerHTML=`<div class="trail"><a href="#programs">${icon('grid')}جميع الكورسات</a><span dir="ltr">COURSE ${pad(courseNumber(k))}</span></div>
  <section class="course-head"><div><h1><bdi>${c.title}</bdi></h1><p>${details[k].desc}</p>
  <div class="course-actions"><a class="light" href="${url(k,Math.max(0,resume))}">${icon('book')}${last?.k===k?'متابعة آخر درس':resume===-1?'مراجعة الكورس':completed[k].length?'متابعة التعلّم':'ابدأ الكورس'}</a>
  <div class="status"><div><span>أنجزت ${count(k)}</span><bdi>${percent(k)}%</bdi></div>${meter(k)}</div>
@@ -906,30 +958,31 @@ function course(k){
 }
 function lesson(k,i){
  const c=courses[k],l=c.lessons[i];
- last={k,i};save('dd-last-lesson',last);
- const caption=window.barGuides?.[l.video]?'شرح عربي للفصول':window.arabicCaptions?.[l.video]?'ترجمة عربية متزامنة':l.videoLanguage==='ar'||l.videoSource==='magiccloud'?'شرح بالعربية':'فيديو الدرس';
+ last={k,i};save('dd-last-lesson',{k,i:stableIndex(k,i)});
+ const caption=window.barGuides?.[l.video]?'شرح عربي للفصول':window.arabicCaptions?.[l.video]?'ترجمة عربية متزامنة':l.videoLanguage==='ar'||l.videoSource==='magiccloud'||l.videoTitle?.includes('بالعربية')?'شرح بالعربية':'فيديو الدرس';
  const media=l.video?`<button id="watch" aria-label="تشغيل الفيديو"><div class="poster">${pic(k)}<span>${icon('play')}</span></div><div class="video-meta"><strong>تشغيل الفيديو</strong><small>${caption}</small></div></button><p class="source-name"><bdi>${esc(l.videoTitle)}</bdi></p>`:'';
  const pdf=l.pdfUrl?`<div class="file"><strong><bdi>${esc(l.pdfTitle)}</bdi></strong><a href="${esc(l.pdfUrl)}" target="_blank" rel="noopener">${icon('pdf')}فتح ملف PDF</a></div>`:'';
  main.innerHTML=`<div class="trail lesson-nav"><a href="${url(k)}">${icon('list')}العودة إلى قائمة الدروس</a><span>الدرس ${i+1} من ${c.lessons.length}</span></div>
- <article class="reading"><div class="lesson-heading"><div class="tag"><bdi dir="ltr">${label(k)}</bdi></div><h1>${l.title}</h1><p>${l.goal}</p></div>
+ ${clinics[k]?movie(c,l):`<article class="reading"><div class="lesson-heading"><div class="tag"><bdi dir="ltr">${label(k)}</bdi></div><h1>${l.title}</h1><p>${l.goal}</p></div>
  <div class="lesson-layout">
  <aside>${media}${k==='visagi'?'<div class="lesson-visual"><img alt=""></div>':l.video?'':`<div class="still">${pic(k)}</div>`}${pdf}
  <a class="ref" href="${esc(l.pdfSource||c.source)}" target="_blank" rel="noopener">${icon('book')}مرجع الدرس الرسمي</a></aside>
  <section class="guide"><div class="prep"><h2>قبل أن تبدأ</h2><p>${l.prep}</p></div>
  <h2>خطوات الدرس</h2><ol>${l.steps.map((s,j)=>`<li><span>${j+1}</span><div>${s}</div></li>`).join('')}</ol>
  <h2>ما ستتقنه</h2><p>${l.check}</p></section></div>
- ${material(k)}
+ ${material(k)}`}
  <div class="lesson-controls"><button class="primary" id="complete"></button><span id="summary"></span></div></article>`;
+ if(clinics[k])$('#ccHelp').onclick=()=>openPanel('الترجمة العربية',`<p>يطلب المشغّل الترجمة العربية عند التشغيل. إذا ظهر النص بلغة أخرى، افتح إعدادات الفيديو واختر «الترجمة والشرح»، ثم «العربية» أو «ترجمة تلقائية» ثم «العربية».</p><p>يتوقف توفر النص والترجمة التلقائية على الفيديو والجهاز. إذا غاب الخيار، جرّب فتح الفيديو في نافذة مستقلة.</p>`);
  if(k==='visagi')c.showLesson(main,i+1);
  if(k==='bars')window.addBarReview(main,i+1);
- if(l.video)$('#watch').onclick=()=>window.playVideo(l.video,l.start||0,l.title,l.videoSource);
+ if(l.video&&!clinics[k])$('#watch').onclick=()=>window.playVideo(l.video,l.start||0,l.title,l.videoSource);
  const btn=$('#complete');
  function status(){btn.innerHTML=icon('tick')+(done(k,i)?'تمّ الإنجاز':'أكملت الدرس');btn.setAttribute('aria-pressed',done(k,i));$('#summary').textContent='أنجزت '+count(k)}
  status();
  btn.onclick=()=>{
   if(done(k,i))completed[k]=completed[k].filter(n=>n!==i);
   else completed[k].push(i);
-  const saved=save(progressKey,completed);status();
+  const saved=writeProgress(k);status();
   showToast(!saved?'تعذّر الحفظ على الجهاز':!done(k,i)?'أُلغيت علامة الإنجاز':percent(k)===100?'أحسنت! أتممت الكورس كاملًا':'حُفظ إنجازك على هذا الجهاز')
  }
 }
@@ -943,7 +996,7 @@ function confirmReset(k){
  openPanel('مسح تقدّم الكورس؟',`<p>ستُحذف علامات الإنجاز في <bdi>${courses[k].title}</bdi> على هذا الجهاز فقط.</p><div class="choices"><button id="cancel">إلغاء</button><button id="erase">مسح التقدّم</button></div>`);
  $('#cancel').onclick=()=>panel.close();
  $('#erase').onclick=()=>{
- completed[k]=[];const ok=save(progressKey,completed);
+ completed[k]=[];stored[k]=[];const ok=writeProgress(k);
  panel.close();course(k);showToast(ok?'مُسح التقدّم':'تعذّر حفظ التغيير على الجهاز')
  }
 }
@@ -996,7 +1049,9 @@ let current='',currentCourse='';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function route(){
  const [path,no]=location.hash.slice(1).split('/'),k=keys.find(id=>slug(id)===path);
- const i=k&&/^\d+$/.test(no)&&courses[k].lessons[Number(no)-1]?Number(no)-1:null;
+ const slot=k&&/^\d+$/.test(no)?Number(no)-1:-1;
+ const index=clinics[k]?clinics[k].lessons.findIndex(l=>l.number===slot+1):slot;
+ const i=k&&courses[k].lessons[index]?index:null;
  const next=k?url(k,i):'#programs';
  if(panel.open)panel.close();
  if($('#videoDialog').open)$('#videoDialog').close();

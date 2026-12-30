@@ -132,7 +132,10 @@
       el.onplay = () => { current.ended = false; };
     } else {
       const params = new URLSearchParams({autoplay:1, start:offset, rel:0, playsinline:1, hl:'ar'});
-      if (rows) {
+      if (!rows) {
+        params.set('cc_lang_pref','ar');
+        params.set('cc_load_policy','1');
+      } else {
         params.set('enablejsapi','1');
         params.set('origin',location.origin);
       }
