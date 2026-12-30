@@ -327,7 +327,7 @@ window.clinicalCourses={
    },
    {
     "number": 28,
-    "section": "الطول العامل والمسار الانزلاقي",
+    "section": "مقدمة في تحديد الطول العامل",
     "title": "تحديد الطول العامل ومحدد الذروة",
     "video": "Yrx9ulunToo",
     "videoTitle": "دينتيتي · 2021",
@@ -335,8 +335,123 @@ window.clinicalCourses={
     "goal": "دينتيتي · 2021"
    },
    {
+    "number": 62,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "كيف يقيس محدد الذروة الإلكتروني موضع المبرد؟",
+    "video": "9yrapCr_ypo",
+    "videoTitle": "Medi Study Go · 2024 · 0:00–2:33",
+    "goal": "Medi Study Go · 2024 · 0:00–2:33",
+    "end": 153
+   },
+   {
+    "number": 63,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "أجيال محددات الذروة والفروق بينها",
+    "video": "K_0slZ6d-AU",
+    "videoTitle": "عمّار أشرف · 2024",
+    "goal": "عمّار أشرف · 2024"
+   },
+   {
+    "number": 64,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "ملحقات الجهاز وأسلاك التوصيل ومشبكا الشفة والمبرد",
+    "video": "JFc5FihtS-E",
+    "videoTitle": "د. نهال نبيل · The Good Dentist · 2024 · 4:31–5:38",
+    "goal": "د. نهال نبيل · The Good Dentist · 2024 · 4:31–5:38",
+    "start": 271,
+    "end": 338
+   },
+   {
+    "number": 65,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "مقارنة قراءات جهازي Bomedent وJ. Morita",
+    "video": "RQYmY0m_SdU",
+    "videoTitle": "د. عبد الله بدران · Perfect Group · 2024",
+    "goal": "د. عبد الله بدران · Perfect Group · 2024"
+   },
+   {
+    "number": 66,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "فحص توصيلات الجهاز ومشابك المبرد في iPex II",
+    "video": "NAC1em97LdM",
+    "videoTitle": "NSK Asia Dental · 2020",
+    "goal": "NSK Asia Dental · 2020"
+   },
+   {
+    "number": 67,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "عرض عملي لاستخدام محدد الذروة وقياس طول القناة",
+    "video": "BuU7vGTSmg0",
+    "videoTitle": "د. محمود النجار · The Good Dentist · 2024",
+    "goal": "د. محمود النجار · The Good Dentist · 2024"
+   },
+   {
+    "number": 68,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "قراءة الشاشة والتمييز بين التنبيهات الصوتية في DPEX V",
+    "video": "Yeyt143Zhsg",
+    "videoTitle": "SoniDent · 2025",
+    "goal": "SoniDent · 2025"
+   },
+   {
+    "number": 69,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "تحديد الطول العامل سريريًا باستخدام Bomedent",
+    "video": "2pq4TZKYL9c",
+    "videoTitle": "د. نهال نبيل · Perfect Group · 2022",
+    "goal": "د. نهال نبيل · Perfect Group · 2022"
+   },
+   {
+    "number": 70,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "لماذا تتذبذب القراءة في بعض القنوات؟",
+    "video": "ti1QQeqPNtE",
+    "videoTitle": "طب الأسنان مباشر · 2025",
+    "goal": "طب الأسنان مباشر · 2025"
+   },
+   {
+    "number": 71,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "حالة سريرية مع اشتباه بذروة مفتوحة وقراءة صفر مبكرة",
+    "video": "8Wxo-jE3vSM",
+    "videoTitle": "I Love The Pulp · 2026 · 1:43–9:38",
+    "goal": "I Love The Pulp · 2026 · 1:43–9:38",
+    "start": 103,
+    "end": 578
+   },
+   {
+    "number": 72,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "محدد الذروة المدمج في محرك الروتاري RTA Endo Space",
+    "video": "XIUBhl8U6lc",
+    "videoTitle": "Dentalkart · 2025",
+    "goal": "Dentalkart · 2025"
+   },
+   {
+    "number": 73,
+    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
+    "unit": "apex",
+    "title": "مناقشة حالة تعذّر القياس الإلكتروني ومراجعة الطول بالأشعة",
+    "video": "3nYgOrQkoAA",
+    "videoTitle": "I Love The Pulp · 2026 · 8:24–18:02",
+    "goal": "I Love The Pulp · 2026 · 8:24–18:02",
+    "start": 504,
+    "end": 1082
+   },
+   {
     "number": 29,
-    "section": "الطول العامل والمسار الانزلاقي",
+    "section": "التحضير الأولي والمسار الانزلاقي",
     "title": "التحضير الأولي قبل التشكيل",
     "video": "hkTsH0IuzAA",
     "videoTitle": "Nervana Dentistry · 2026",
@@ -347,7 +462,7 @@ window.clinicalCourses={
    },
    {
     "number": 30,
-    "section": "الطول العامل والمسار الانزلاقي",
+    "section": "التحضير الأولي والمسار الانزلاقي",
     "title": "تكوين المسار الانزلاقي Glide Path",
     "video": "rSdevC6ABb4",
     "videoTitle": "د. عصام زعتر · 2022",
@@ -485,6 +600,6 @@ window.clinicalCourses={
     "start": 736
    }
   ],
-  "desc": "شاهد العزل وفتحة الدخول والتحضير بالروتاري، ثم تابع الحشو ومناقشات إعادة المعالجة."
+  "desc": "تابع مراحل علاج الجذور من التشخيص والعزل إلى الحشو، وتعلّم استخدام محدد الذروة الإلكتروني من خلال عروض عملية وحالات سريرية."
  }
 };
