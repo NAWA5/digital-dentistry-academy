@@ -12,7 +12,7 @@
   function offerTranscript(current) {
     if (transcript.hasChildNodes()) return;
     const label = document.createElement('summary');
-    label.textContent = 'قراءة الترجمة العربية مع التوقيت';
+    label.textContent = current.guide ? 'قراءة شرح الفصول مع التوقيت' : 'قراءة الترجمة العربية مع التوقيت';
     const list = document.createElement('div');
     for (const [start, end, text] of current.rows) {
       if (end <= current.offset) continue;
@@ -70,13 +70,17 @@
     if (!current) return;
     toggle.hidden = !current.rows;
     toggle.setAttribute('aria-pressed', String(enabled));
-    toggle.title = enabled ? 'إخفاء الترجمة العربية' : 'إظهار الترجمة العربية';
+    const mode = current.guide ? 'شرح الفصول' : 'الترجمة العربية';
+    toggle.textContent = mode;
+    toggle.title = (enabled ? 'إخفاء ' : 'إظهار ') + mode;
+    expand.title = current.guide ? 'تكبير الفيديو مع الشرح' : 'تكبير الفيديو مع الترجمة';
+    expand.setAttribute('aria-label',expand.title);
     line.hidden = !current.rows || !enabled;
     transcript.hidden = line.hidden || !current.error;
     if (line.hidden) return;
     if (current.error) offerTranscript(current);
-    if (current.error) line.textContent = 'تعذّرت مزامنة الترجمة. أعد فتح الفيديو للمحاولة مجددًا.';
-    else if (!current.clock) line.textContent = 'جارٍ ربط الترجمة بالفيديو…';
+    if (current.error) line.textContent = `تعذّرت مزامنة ${mode}. أعد فتح الفيديو للمحاولة مجددًا.`;
+    else if (!current.clock) line.textContent = `جارٍ ربط ${mode} بالفيديو…`;
     else if (current.ended) line.textContent = '';
     else render(current.clock(), current.rows);
   }
@@ -110,8 +114,9 @@
 
   window.playVideo = (id, start, title, source = '') => {
     cleanup();
-    const rows = window.arabicCaptions?.[id];
-    const current = session = { rows };
+    const guide = window.barGuides?.[id];
+    const rows = guide || window.arabicCaptions?.[id];
+    const current = session = { rows, guide };
     document.getElementById('dialogTitle').textContent = title;
     const native = /^https?:/.test(source);
     const el = document.createElement(native ? 'video' : 'iframe');

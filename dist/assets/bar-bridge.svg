@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-label="رسم تخطيطي لمسار بار يربط أربع دعامات">
+ <defs>
+ <radialGradient id="bg"><stop stop-color="#327674"/><stop offset="1" stop-color="#0f343e"/></radialGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e7f3fa"/><stop offset=".37" stop-color="#879faf"/><stop offset=".65" stop-color="#eef9ff"/><stop offset="1" stop-color="#829aa6"/></linearGradient>
+ <pattern id="net" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" fill="none" stroke="#a1e0df" opacity=".16"/></pattern>
+ <g id="post"><path d="M-33 0v47a33 21 0 0 0 66 0V0" fill="url(#steel)"/><ellipse rx="33" ry="21" fill="#ebf2ef"/><ellipse rx="21" ry="13" fill="#14313e" stroke="#809aab" stroke-width="3"/><path d="M0 -79v173" stroke="#feaf77" stroke-width="2" stroke-dasharray="6 5"/></g>
+ </defs>
+ <path fill="url(#bg)" d="M0 0h720v480H0z"/><path fill="url(#net)" d="M0 0h720v480H0z"/>
+ <g stroke-linecap="round" fill="none">
+ <path d="M183 172C180 407 540 407 537 172" stroke="#8decdb" stroke-width="127" opacity=".15"/>
+ <path d="M183 163C180 398 540 398 537 163" stroke="#82d5cd" stroke-width="120" stroke-dasharray="2 7" opacity=".3"/>
+ <path d="M183 163C180 398 540 398 537 163" stroke="#284454" stroke-width="54"/>
+ <path d="M183 148C180 383 540 383 537 148" stroke="url(#steel)" stroke-width="49"/>
+ <path d="M183 130C180 365 540 365 537 130" stroke="#dae9ee" stroke-width="42"/>
+ <path d="M183 130C180 365 540 365 537 130" stroke="#607988" stroke-width="1.5" stroke-dasharray="8 4"/>
+ </g>
+ <use href="#post" x="183" y="120"/><use href="#post" x="537" y="120"/><use href="#post" x="266" y="267"/><use href="#post" x="454" y="267"/>
+</svg>
