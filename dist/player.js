@@ -1,0 +1,145 @@
+/* Caption times are absolute seconds from the start of each video. */
+(() => {
+  const dialog = document.getElementById('videoDialog');
+  const wrap = document.getElementById('frameWrap');
+  const line = document.getElementById('captionLine');
+  const toggle = document.getElementById('captionToggle');
+  const expand = document.getElementById('expandVideo');
+  const pref = 'academy.arabicCaptions';
+  let enabled = true;
+  try { enabled = localStorage.getItem(pref) !== 'off'; } catch {}
+  let session, api;
+
+  function youtube() {
+    if (window.YT?.Player) return Promise.resolve(window.YT);
+    if (!api) api = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      const timeout = setTimeout(fail, 18000);
+      function fail() {
+        clearTimeout(timeout);
+        script.remove();
+        api = null;
+        reject(new Error('Player API unavailable'));
+      }
+      window.onYouTubeIframeAPIReady = () => {
+        clearTimeout(timeout);
+        resolve(window.YT);
+      };
+      script.onerror = fail;
+      document.head.append(script);
+    });
+    return api;
+  }
+
+  function render(time, rows) {
+    let lo = 0, hi = rows.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (rows[mid][0] <= time) lo = mid + 1;
+      else hi = mid;
+    }
+    const cue = rows[lo - 1];
+    const text = !cue ? 'تبدأ الترجمة مع الكلام' :
+      time < cue[1] ? cue[2] : '';
+    if (line.textContent !== text) line.textContent = text;
+  }
+
+  function refresh() {
+    const current = session;
+    if (!current) return;
+    toggle.hidden = !current.rows;
+    toggle.setAttribute('aria-pressed', String(enabled));
+    toggle.title = enabled ? 'إخفاء الترجمة العربية' : 'إظهار الترجمة العربية';
+    line.hidden = !current.rows || !enabled;
+    if (line.hidden) return;
+    if (current.error) line.textContent = 'تعذّرت مزامنة الترجمة. أعد فتح الفيديو للمحاولة مجددًا.';
+    else if (!current.clock) line.textContent = 'جارٍ ربط الترجمة بالفيديو…';
+    else if (current.ended) line.textContent = '';
+    else render(current.clock(), current.rows);
+  }
+
+  function cleanup() {
+    const old = session;
+    session = null;
+    clearInterval(old?.timer);
+    clearTimeout(old?.timeout);
+    old?.player?.destroy?.();
+    wrap.replaceChildren();
+    line.textContent = '';
+    line.hidden = true;
+    dialog.classList.remove('expanded');
+    expand.setAttribute('aria-pressed', 'false');
+  }
+  toggle.onclick = () => {
+    enabled = !enabled;
+    try { localStorage.setItem(pref, enabled ? 'on' : 'off'); } catch {}
+    refresh();
+  };
+  expand.onclick = () => {
+    expand.setAttribute('aria-pressed', String(dialog.classList.toggle('expanded')));
+  };
+  document.getElementById('closeVideo').onclick = () => dialog.close();
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { if (!dialog.open) cleanup(); });
+
+  window.playVideo = (id, start, title, source = '') => {
+    cleanup();
+    const rows = window.arabicCaptions?.[id];
+    const current = session = { rows };
+    document.getElementById('dialogTitle').textContent = title;
+    const native = /^https?:/.test(source);
+    const el = document.createElement(native ? 'video' : 'iframe');
+    el.title = title;
+    const offset = Math.max(0, Number(start) || 0);
+    if (native) {
+      el.controls = el.autoplay = el.playsInline = true;
+      el.src = source;
+      el.onloadedmetadata = () => { if (offset) el.currentTime = offset; };
+      current.clock = () => el.currentTime;
+      el.onended = () => { current.ended = true; };
+      el.onplay = () => { current.ended = false; };
+    } else {
+      const params = new URLSearchParams({autoplay:1, start:offset, rel:0, playsinline:1, hl:'ar'});
+      if (rows) {
+        params.set('enablejsapi','1');
+        params.set('origin',location.origin);
+      }
+      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      el.allowFullscreen = true;
+      el.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?' + params;
+    }
+    wrap.append(el);
+    refresh();
+    dialog.showModal();
+    if (!rows) return;
+    current.timer = setInterval(() => {
+      if (current === session && enabled && current.clock && !document.hidden) refresh();
+    }, 120);
+    if (native) return;
+    const failed = () => {
+      if (session !== current) return;
+      current.error = true;
+      refresh();
+    };
+    current.timeout = setTimeout(failed, 22000);
+    youtube().then(YT => {
+      if (session !== current) return;
+      current.player = new YT.Player(el, {events: {
+        onReady({target}) {
+          if (session !== current) return;
+          clearTimeout(current.timeout);
+          current.error = false;
+          current.clock = () => target.getCurrentTime();
+          refresh();
+        },
+        onStateChange({data}) {
+          if (session !== current) return;
+          current.ended = data === YT.PlayerState.ENDED;
+          refresh();
+        },
+        onError: failed
+      }});
+    }).catch(failed);
+  };
+})();

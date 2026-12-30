@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Digital Dentistry Academy">
+  <defs>
+    <linearGradient id="amber" x1="64" y1="24" x2="426" y2="488" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff9b52"/>
+      <stop offset=".55" stop-color="#f47a35"/>
+      <stop offset="1" stop-color="#dc5a28"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 290 -290 0 202 103)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd18e" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ffd18e" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="248"/></clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="248" fill="url(#amber)"/>
+  <circle cx="256" cy="256" r="248" fill="url(#glow)"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+  <g clip-path="url(#disc)">
+    <!-- Implant as a clean, softly tapered fixture -->
+    <path d="M219 108V97c0-24 16-41 37-41s37 17 37 41v11c0 8-6 14-14 14h-46c-8 0-14-6-14-14Z" fill="#fffaf0"/>
+    <path d="M229 120c8 5 46 5 54 0l-6 86c-2 26-12 47-21 57-9-10-19-31-21-57l-6-86Z" fill="#fffaf0"/>
+    <path d="M225 147c11 8 51 8 62 0M227 169c10 8 48 8 58 0M229 191c9 7 45 7 54 0M231 213c8 6 42 6 50 0" fill="none" stroke="#e87432" stroke-width="7" stroke-linecap="round"/>
+    <path d="m256 239 8 13-8 11-8-11 8-13Z" fill="#fffaf0"/>
+    <!-- Small precision glint -->
+    <path d="M335 107v25M322.5 119.5h25" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" opacity=".92"/>
+    <circle cx="335" cy="119" r="19" fill="none" stroke="#fffaf0" stroke-opacity=".34" stroke-width="2"/>
+
+    <!-- A light smile sweep, kept deliberately open and simple -->
+    <path d="M181 351c24 31 54 45 75 45s51-14 75-45" fill="none" stroke="#fffaf0" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="172" cy="344" r="4" fill="#fffaf0" opacity=".9"/>
+    <circle cx="340" cy="344" r="4" fill="#fffaf0" opacity=".9"/>
+  </g>
+</svg>

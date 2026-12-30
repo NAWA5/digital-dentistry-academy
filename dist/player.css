@@ -1,0 +1,24 @@
+#videoDialog{max-width:100%;max-height:98dvh;width:min(1060px,96vw);overflow:auto;overscroll-behavior:contain}
+#videoDialog[open]{display:flex;flex-direction:column}
+#videoDialog .dialog-head{gap:9px;padding:9px 14px;flex:none}
+#videoDialog .dialog-title{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#videoDialog button{flex:none;cursor:pointer;line-height:1.6;font-size:14px;min-height:38px}
+#videoDialog [hidden]{display:none}
+#videoDialog button[aria-pressed=true]{color:#baf7df;background:#245350;box-shadow:inset 0 0 0 1px #65bba5}
+#videoDialog button:focus-visible{outline:2px solid #fbab77}
+#videoDialog .frame-wrap{width:100%;min-height:0;max-height:calc(98dvh - 62px);background:black}
+#videoDialog .frame-wrap:has(+ #captionLine:not([hidden])){max-height:calc(98dvh - 164px)}
+#captionLine{flex:none;display:grid;place-items:center;padding:10px 4%;box-sizing:border-box;min-height:96px;color:white;background:#0c2022;border-top:2px solid #337d72;font-weight:500;font-size:clamp(18px,1.65vw,23px);line-height:1.55;text-align:center;text-wrap:balance;overflow-wrap:anywhere;direction:rtl;unicode-bidi:isolate}
+#videoDialog.expanded{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+#videoDialog.expanded .frame-wrap{flex:1;max-height:none}
+@media(max-width:600px){
+ #videoDialog .dialog-head{padding:6px;gap:5px}
+ #videoDialog button{font-size:12px;padding:5px 8px}
+ #captionLine{padding:10px 12px;font-size:17px;min-height:108px}
+}
+@media(max-height:500px){
+ #videoDialog .dialog-head{padding:3px 8px}
+ #videoDialog button{min-height:30px;padding:3px 9px;font-size:12px}
+ #captionLine{padding:4px 3%;font-size:16px;min-height:61px}
+ #videoDialog .frame-wrap:has(+ #captionLine:not([hidden])){max-height:calc(98dvh - 102px)}
+}
