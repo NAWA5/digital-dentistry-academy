@@ -22,3 +22,9 @@
  #captionLine{padding:4px 3%;font-size:16px;min-height:61px}
  #videoDialog .frame-wrap:has(+ #captionLine:not([hidden])){max-height:calc(98dvh - 102px)}
 }
+
+#captionFallback{flex:none;color:#d4f7ed;background:#102b2b}
+#captionFallback summary{cursor:pointer;text-align:center;padding:10px 14px;font-weight:bold}
+#captionFallback>div{max-height:38dvh;overflow:auto;padding:0 16px 14px}
+#captionFallback p{display:flex;gap:14px;line-height:1.8;margin:0;padding:9px 0;border-top:1px solid #ffffff20}
+#captionFallback bdi{min-width:46px;font-variant-numeric:tabular-nums;color:#8fdbbf}

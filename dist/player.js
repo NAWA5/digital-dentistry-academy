@@ -5,6 +5,26 @@
   const line = document.getElementById('captionLine');
   const toggle = document.getElementById('captionToggle');
   const expand = document.getElementById('expandVideo');
+  const transcript = document.createElement('details');
+  transcript.id = 'captionFallback';
+  transcript.hidden = true;
+  line.after(transcript);
+  function offerTranscript(current) {
+    if (transcript.hasChildNodes()) return;
+    const label = document.createElement('summary');
+    label.textContent = 'قراءة الترجمة العربية مع التوقيت';
+    const list = document.createElement('div');
+    for (const [start, end, text] of current.rows) {
+      if (end <= current.offset) continue;
+      const row = document.createElement('p');
+      const time = document.createElement('bdi');
+      time.dir = 'ltr';
+      time.textContent = Math.floor(start / 60) + ':' + String(Math.floor(start % 60)).padStart(2,'0');
+      row.append(time, document.createTextNode(text));
+      list.append(row);
+    }
+    transcript.append(label, list);
+  }
   const pref = 'academy.arabicCaptions';
   let enabled = true;
   try { enabled = localStorage.getItem(pref) !== 'off'; } catch {}
@@ -52,7 +72,9 @@
     toggle.setAttribute('aria-pressed', String(enabled));
     toggle.title = enabled ? 'إخفاء الترجمة العربية' : 'إظهار الترجمة العربية';
     line.hidden = !current.rows || !enabled;
+    transcript.hidden = line.hidden || !current.error;
     if (line.hidden) return;
+    if (current.error) offerTranscript(current);
     if (current.error) line.textContent = 'تعذّرت مزامنة الترجمة. أعد فتح الفيديو للمحاولة مجددًا.';
     else if (!current.clock) line.textContent = 'جارٍ ربط الترجمة بالفيديو…';
     else if (current.ended) line.textContent = '';
@@ -65,6 +87,9 @@
     clearInterval(old?.timer);
     clearTimeout(old?.timeout);
     old?.player?.destroy?.();
+    transcript.replaceChildren();
+    transcript.hidden = true;
+    transcript.open = false;
     wrap.replaceChildren();
     line.textContent = '';
     line.hidden = true;
@@ -92,6 +117,7 @@
     const el = document.createElement(native ? 'video' : 'iframe');
     el.title = title;
     const offset = Math.max(0, Number(start) || 0);
+    current.offset = offset;
     if (native) {
       el.controls = el.autoplay = el.playsInline = true;
       el.src = source;
