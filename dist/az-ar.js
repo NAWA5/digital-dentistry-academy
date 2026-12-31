@@ -1,5 +1,4 @@
-/* The training player distinguishes translated speech, chapter commentary,
-   and untimed narration. Offsets are seconds in the source, not clip time. */
+/* Absolute subtitle times are measured from the original video. */
 window.azArabic=(()=>{
 const clips={};
 function track(key,video,mode,end,script){
@@ -222,7 +221,6 @@ track('60','GwmoBBB3aUY','arabic',326,`
 /* These notes are original, not attributed to speech. A paragraph can be
    read aloud independently of playback on systems with an Arabic voice. */
 const notes={
-'01':'يعرض الدكتور إسلام السقاف محرّك إندو رادار. لاحظ الشاشة التي تعرض الإعدادات، ثم راقب القبضة التي تحمل المبرد.|يمثّل العزم مقدار مقاومة الدوران. أمّا سرعة الدوران فتصف عدد الدورات في الدقيقة. لكل منهما مؤشر مستقل.|عند متابعة الطول العامل، ابحث عن مؤشّر موقع طرف المبرد. لا تستخدم رقم سرعة المحرك لتقدير طول القناة.',
 '07':'المستشعر قطعة تلتقط الصورة داخل الفم. أمّا مصدر الأشعة فهو جهاز منفصل عنه.|تتبّع مسار السلك من الحساس حتى الحاسوب. ظهور اسم الجهاز في برنامج التصوير يساعد على التأكد من اختيار المستشعر الصحيح.|ميّز بين اتصال الجهاز بالبرنامج واختيار سجل المريض الذي ستحفظ فيه الصورة.',
 '08':'تتكوّن واجهة التصوير من سجل المريض، وقائمة الصور، ونافذة عرض الصورة المحدّدة.|يغيّر التكبير حجم العرض، بينما يغيّر التباين مقدار الفرق بين المناطق الداكنة والفاتحة.|عند المقارنة بين صورتين، تحقّق من التاريخ واتجاه الصورة والسن المقصودة، واحتفظ بالصورة الأصلية.',
 '15':'في جهاز وودبكس خمسة، يحمل كابل القياس طرفين. يثبّت أحدهما على المبرد، والطرف الآخر هو مشبك الشفة.|تحتاج القراءة إلى دارة متصلة. إذا انقطعت القراءة ففرّق بين انقطاع التوصيل وبين تغيّر موضع الأداة.|تُقارن إشارات الجهاز مع المعالم المرجعية والصورة الشعاعية عند تقييم الطول العامل.',
@@ -231,7 +229,6 @@ const notes={
 '20':'ابدأ بالتعرّف إلى مكوّنات النظام. وحدة التحكّم تعرض البرنامج، والقبضة تحمل المحرك، والرأس الزاوي يثبّت المبرد.|قارن موضع اتصال الرأس بالقبضة مع موضع كابل القياس. لكل وصلة وظيفة مختلفة.|تثبيت الرأس ميكانيكي، بينما يتعلّق اتصال القبضة بالشاشة بتبادل أوامر التشغيل. راجع دليل إصدارك للتأكد من تمام الاتصالين.',
 '21':'الإعدادات العامة تخص واجهة الجهاز وتنبيهاته. أمّا برنامج المبرد فيتعلق بالحركة والسرعة والعزم.|عند مشاهدة تغيير أحد الخيارات، لاحظ هل يظهر داخل قائمة النظام أو داخل البرنامج المحدّد.|إذا اختلفت الشاشة عن جهازك، تحقّق أولًا من اسم الطراز وإصدار البرنامج.',
 '22':'في وضع المحرّك المستقل يتولى الجهاز تحريك المبرد دون عرض قياس الذروة المدمج أثناء التحضير.|تحدّد أيقونة الحركة نمط الدوران. تتبعها سرعة الحركة وحدّ العزم في الأوضاع التي تدعمهما.|راجِع اسم النظام المختار. استخدام محرك وحده لا يحدّد موقع نهاية القناة.',
-'23':'تعرّف في المراجعة العربية إلى موضع شاشة القبضة وأزرار تغيير البرنامج. انتبه إلى اسم إصدار الجهاز.|يمكن أن تتشابه القبضات ويختلف ترتيب الأوضاع. قارن الرموز قبل تطبيق أي إعداد.|عرض الشركة المصنّعة يخص نسخة يوشي، لذلك قد تختلف بعض خياراته عن النسخة الأولى.',
 '24':'في الدوران المستمر يتحرّك المبرد في اتجاه واحد وتكتمل دوراته تباعًا.|في الحركة الترددية يتناوب الدوران بين اتجاهين. عندما تختلف زاويتا الذهاب والعودة يتغيّر موضع المبرد بعد كل دورة حركة.|قارن اتجاه العلامة على الأداة في اللقطتين. نمط الحركة الصحيح يُحدَّد من تعليمات نظام المبرد.',
 '25':'تعرض القبضة رقم البرنامج، وهو اسم ذاكرة إعدادات. لا يشير هذا الرقم إلى مقاس المبرد.|ترمز الحروف آر بي إم إلى عدد الدورات في الدقيقة. ويعبّر نيوتن سنتيمتر عن وحدة العزم.|تتبّع القيمة التي تتغير عند الانتقال بين البرامج، ثم قارنها بالقيمة الخاصة بالمبرد في دليل الشركة.',
 '26':'تقنية استشعار العزم تتابع مقاومة دوران المبرد أثناء التحضير. قد تتغيّر المقاومة مع تغيّر موضع الأداة.|تُظهر مرحلة التعلّم كيف يقدّر الجهاز المقاومة، ثم يستخدمها لتحديد عتبة التحكّم.|عند بلوغ العتبة، يمكن أن تتغيّر حركة المحرّك إلى حركة ترددية. هذا المؤشر لا يعرض طول القناة.',
@@ -253,137 +250,258 @@ const notes={
 '56':'يتكوّن مسدس الحشو من حجرة للمادة وآلية دفع وفوهة تسخين. لاحظ أي جزء يخضع للفحص في كل لقطة.|يمثّل تراكم بقايا المادة في مسارها مشكلة مختلفة عن عطل التسخين أو الدفع.|تخضع الأجزاء الساخنة والكهربائية لتعليمات أمان خاصة. راجع دليل الطراز قبل صيانة أي جزء قابل للفصل.',
 '58':'تتعلق الحالة بمبرد منفصل في الجذر الأنسي لرحى سفلية أولى. الهدف المعروض هو تجاوز العائق.|يعني التجاوز إيجاد مسار بجانب القطعة يسمح بمتابعة القناة. وقد تبقى القطعة في مكانها.|قارن ذلك بإزالة القطعة في الحالة السابقة. يختلف القرار بحسب شكل القناة وموقع العائق ومقدار العاج المتبقي.'
 };
+const demos={
+ Mayv3s0EuxE:[
+ 'يتكوّن إندو رادار من قاعدة تحكّم وقبضة لاسلكية. تعرض القاعدة حالة القبضة وبرنامج الحركة.',
+ 'راقب موضع تركيب الرأس الزاوي على طرف القبضة. يحمل هذا الجزء المِبرَد وينقل إليه حركة المحرّك.',
+ 'تعرض الشاشة معلومات البرنامج. يشير رمز آر بي إم إلى عدد الدورات في الدقيقة، ويصف العزم مقاومة الدوران.',
+ 'عند مقارنة أوضاع الحركة، انتبه لاتجاه الأسهم. الدوران المتواصل يختلف عن الحركة التي تتناوب بين اتجاهين.',
+ 'في وضع القياس، راقب موضع مؤشّر المِبرَد على الشاشة. يختلف هذا المؤشّر عن تدريج العزم.',
+ 'للشحن اللاسلكي، تستقرّ القبضة في موضعها على القاعدة. يوضّح رمز البطارية حالة الشحن.',
+ 'تُظهر شريحة الشحن منفذ الطاقة في القاعدة، وتشير إلى استخدام محوّل الطاقة الأصلي.'
+ ],
+ ROfx3HAsxt8:[
+ 'هذه قبضة آي موتور، إصدار يوشي. لاحظ موضع الشاشة وأزرار التحكّم بجوارها.',
+ 'تعرّف إلى رأس الزاوية، ثم إلى الزرّ الرئيسي على جسم القبضة.',
+ 'يحدّد رقم البرنامج مجموعة الإعدادات المعروضة. راقب تغيّر رموز الشاشة عند تبديل البرنامج.',
+ 'انتبه إلى رمز الحركة قبل قراءة السرعة والعزم. قد يختلف معنى الحقول باختلاف الوضع المعروض.',
+ 'قارن شكل المؤشّر في وضع قياس الطول مع شاشة تشغيل المحرّك.',
+ 'عند مراجعة العرض، طابق إصدار القبضة مع اسم الجهاز في دليل التشغيل.'
+ ]
+};
 const nativeArabic=new Set(['21vxqPxy9HA','U9ETyS1thwA','GwmoBBB3aUY']);
-const quiet=new Set(['UV5r__LPHdQ','cSi3lH5rRw0','mCoj4WE3Z5c']);
+const music=new Set(['UV5r__LPHdQ','cSi3lH5rRw0','mCoj4WE3Z5c',...Object.keys(demos)]);
+const clock=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0');
+function source(l,id){
+ if(nativeArabic.has(id)&&!clips[l.id])return {mode:'arabic',start:0,rows:[]};
+ const track=clips[l.id]?.video===id?clips[l.id]:null;
+ const start=track?.start||0,end=track?.end;
+ const rows=directory.subtitles(id)?.filter(([t,_,to])=>to>start&&(!end||t<end));
+ if(rows?.length)return {mode:'translation',start,end,rows:rows.map(([s,t,e])=>[Math.max(start,s),t,e])};
+ if(track)return track;
+ const sentences=demos[id]||notes[l.id].split('|').flatMap(t=>t.split(/(?<=\.) +/));
+ return {mode:'visual',start:0,rows:sentences.map(text=>[0,text])}
+}
 function label(l,id=l.videos[0]){
  if(nativeArabic.has(id))return 'صوت عربي';
- return clips[l.id]?.mode==='translation'?'ترجمة عربية متزامنة':clips[l.id]?'شرح الفصول بالعربية':'شرح عربي مرافق'
+ const mode=source(l,id).mode;
+ return mode==='translation'?'ترجمة عربية متزامنة':mode==='chapter'?'شرح الفصول بالعربية':'عرض مرئي'
 }
-const clock=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+function arabicVoice(synth){
+ const list=synth.getVoices().filter(v=>/^ar([-_]|$)/i.test(v.lang));
+ const score=v=>/Zariyah|Salma|Fatima|Hoda|Laila|Layla|Mariam|Amal|Zeina|Aisha|Naayfah|Yasmin|Dalia|Israa|Mona|Noura|زريّة|سلمى|هدى|ليلى/i.test(v.name)?10:/Maged|Majed|Naayf|Hamed|Male\b|Omar|ماجد|نايف/i.test(v.name)?-1:1;
+ return list.sort((a,b)=>score(b)-score(a))[0]
+}
 let dispose=()=>{};
 function connect(l,id){
  dispose();
- const track=clips[l.id]?.video===id?clips[l.id]:null;
- const lines=track?.rows||notes[l.id].split('|').map(x=>[null,x]);
- const isArabic=nativeArabic.has(id);
- const start=track?.start||0,end=track?.end;
+ const native=nativeArabic.has(id);
+ const {mode,start,end,rows}=source(l,id);
+ const approx=mode==='visual',muted=!native&&(music.has(id)||approx);
+ const body=document.querySelector('#az-ar'),film=body.closest('.az-film');
  const url='https://www.youtube.com/watch?v='+id;
- const body=document.querySelector('#az-ar');
- const title=track?.mode==='arabic'?'ملخّص عربي مع صوت المحاضر':isArabic?'شرح المحاضر بالعربية':label(l,id);
- const tip=track?.mode==='translation'?'ترجمة موجزة لكلام المحاضر':track?'شرح بحسب توقيت الفصول':'شرح مستقل للدرس';
- body.innerHTML=`<div class="az-strip"><strong>${title}</strong>
- <button id="az-speak" aria-pressed="false" ${isArabic?'hidden':''}>استمع بالعربية</button>
- <button id="az-cinema" aria-pressed="false" aria-label="تكبير مع النص العربي" title="تكبير مع النص العربي">${icon('expand')}</button></div>
- <div id="az-current" dir="rtl"></div><div id="az-hint" role="status"></div>
- <details id="az-lines"><summary>${tip} · عرض النص كاملًا ${icon('fold')}</summary><div>${lines.map(([sec,txt],i)=>`<button data-line="${i}"><bdi dir="ltr">${track?clock(sec):i+1}</bdi><span>${txt}</span></button>`).join('')}</div></details>`;
- const speak=body.querySelector('#az-speak'),hint=body.querySelector('#az-hint'),current=body.querySelector('#az-current'),cinema=body.querySelector('#az-cinema'),film=body.closest('.az-film');
- const transcript=body.querySelector('details'),buttons=Array.from(body.querySelectorAll('[data-line]'));
+ body.hidden=native;body.replaceChildren();
+ if(!native)body.innerHTML=`<div class="az-strip"><button id="az-speak" aria-pressed="false">استمع بالعربية</button><button id="az-cinema" aria-pressed="false" aria-label="تكبير مع النص العربي">${icon('expand')}</button></div>
+ <div id="az-current" dir="rtl" hidden></div><div id="az-hint" role="status"></div>
+ ${approx?'':'<details id="az-lines"><summary>'+(mode==='translation'?'الترجمة العربية':'ملخّص الفصول')+icon('fold')+'</summary><div>'+rows.map(([s,t],i)=>'<button data-line="'+i+'"><bdi dir="ltr">'+clock(s)+'</bdi><span>'+esc(t)+'</span></button>').join('')+'</div></details>'}`;
+ const speak=body.querySelector('#az-speak'),hint=body.querySelector('#az-hint'),current=body.querySelector('#az-current'),cinema=body.querySelector('#az-cinema');
+ const buttons=Array.from(body.querySelectorAll('[data-line]'));
  const synth=window.speechSynthesis;
+ synth?.getVoices();
  const frame=document.createElement('iframe');
  frame.title=l.name;frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
  const params=new URLSearchParams({enablejsapi:1,origin:location.origin,hl:'ar',playsinline:1,rel:0,start});
  if(end)params.set('end',end);
- if(!track)params.set('cc_lang_pref','ar');
+ if(muted)params.set('mute','1');
+ if(!native&&mode!=='translation'){params.set('cc_lang_pref','ar');params.set('cc_load_policy','1')}
  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?'+params;
  document.querySelector('#az-player').replaceChildren(frame);
  const external=document.querySelector('#az-yt');
  external.href=url+(start?'&t='+start+'s':'');
- let closed=false,player,ready=false,playing=false,timer,loc=-1,voicing=false,serial=0,ownedMute=false,spoken=-1;
- const voices=()=>synth?.getVoices().filter(v=>/^ar([-_]|$)/i.test(v.lang))||[];
- function stopReading(){
-  if(voicing){serial++;synth?.cancel()}
-  voicing=false;spoken=-1;speak.setAttribute('aria-pressed','false');speak.textContent='استمع بالعربية';
-  if(ownedMute&&ready)player.unMute();ownedMute=false
+ let closed=false,player,ready=false,playing=false,timer,loc=-1,voicing=false,serial=0,ownedMute=false,spoken=-1,lastTime=-1,duration=0;
+ let live=false,stopLive=()=>{},liveLine='',liveSerial=0;
+ function cancel(){
+  ++serial;if(voicing)synth?.cancel();spoken=-1
  }
- function speakLine(i){
-  if(!voicing||closed)return;
-  const token=++serial;synth.cancel();
-  const phrase=new SpeechSynthesisUtterance(lines[i][1].replace(/MB2/g,'إم بي اثنين'));
-  const voice=voices()[0];if(voice)phrase.voice=voice;
-  phrase.lang=voice?.lang||'ar-SA';phrase.rate=1;spoken=i;
-  phrase.onerror=()=>{if(token!==serial||closed)return;stopReading();hint.textContent='تعذّر النطق بالعربية. يمكنك قراءة الشرح كاملًا هنا.';transcript.open=true};
-  phrase.onend=()=>{
-   if(closed||token!==serial||!voicing)return;
-   if(track&&playing)return;
-   if(!track&&i+1<lines.length){display(i+1);speakLine(i+1)}
-   else stopReading()
-  };
+ function stopReading(){
+  if(native)return;
+  cancel();voicing=false;speak.setAttribute('aria-pressed','false');speak.textContent='استمع بالعربية';
+  if(ownedMute&&ready&&!closed)player.unMute();ownedMute=false;
+  if(approx&&!live)current.hidden=true
+ }
+ function say(text,seconds){
+  if(!voicing||closed||!playing||!text)return;
+  cancel();const token=serial;spoken=loc;
+  const phrase=new SpeechSynthesisUtterance(text.replace(/MB2/g,'إم بي اثنين').replace(/NiTi/g,'نيكل تيتانيوم'));
+  const voice=arabicVoice(synth);if(voice)phrase.voice=voice;
+  phrase.lang=voice?.lang||'ar-SA';phrase.pitch=1.08;
+  phrase.rate=Math.min(1.32,Math.max(1,phrase.text.split(/\s+/).length*.39/Math.max(1,seconds)));
+  phrase.onerror=()=>{if(token!==serial||closed)return;stopReading();hint.textContent='تعذّر النطق. تأكّد من تثبيت صوت عربي على الجهاز.'};
   synth.speak(phrase)
  }
- function display(i){
-  if(i===loc)return;
-  loc=i;current.textContent=lines[i][1];
-  buttons.forEach((btn,j)=>btn.setAttribute('aria-current',i===j?'true':'false'));
-  if(track&&voicing&&playing&&i!==spoken)speakLine(i);
+ function paint(i){
+  loc=i;
+  if(native||live)return;
+  current.textContent=i<0?'':rows[i][1];
+  current.hidden=i<0||approx&&!voicing;
+  buttons.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))
  }
- display(0);
  function update(){
-  if(!ready||closed||!track)return;
-  const now=player.getCurrentTime();
-  if(!Number.isFinite(now)||now<start-1)return;
-  if(end&&now>=end&&playing){player.pauseVideo();stopReading();return}
-  let i=0;while(i<lines.length-1&&lines[i+1][0]<=now)i++;
-  display(i)
- }
- function voiceMute(){
-  if(ready&&!player.isMuted()){player.mute();ownedMute=true}
- }
- speak.onclick=()=>{
-  if(voicing){stopReading();return}
-  if(!synth||!window.SpeechSynthesisUtterance||synth.getVoices().length&&!voices().length){
-    hint.textContent='لا يتوفر صوت عربي في هذا المتصفح. النص الكامل متاح أدناه.';transcript.open=true;return
+  if(!ready||closed||native)return;
+  const now=player.getCurrentTime(),len=player.getDuration();
+  if(!Number.isFinite(now))return;
+  if(end&&now>=end&&playing){player.pauseVideo();stopReading();stopLive();return}
+  if(approx&&len>0&&len!==duration){
+   duration=len;
+   // Untimed guides follow approximate phases, never treated as speech captions.
+   rows.forEach((row,i)=>row[0]=duration*i/rows.length)
   }
-  hint.textContent='';voicing=true;speak.setAttribute('aria-pressed','true');speak.textContent='إيقاف الصوت';
-  if(!track&&loc===lines.length-1)display(0);
-  if(ready){voiceMute();if(!playing)player.playVideo()}
-  speakLine(loc)
- };
- buttons.forEach((btn,i)=>btn.onclick=()=>{
-  if(!track){stopReading();display(i);return}
-  display(i);external.href=url+'&t='+lines[i][0]+'s';
-  if(ready){player.seekTo(lines[i][0],true);player.playVideo();transcript.open=false}
-  else {external.href=url+'&t='+lines[i][0]+'s';hint.textContent='اختر «فتح الفيديو خارجيًا» للمشاهدة من '+clock(lines[i][0])}
- });
+  if(approx&&!duration)return;
+  const jump=lastTime>=0&&(Math.abs(now-lastTime)>1.8||now<lastTime-.5);
+  lastTime=now;
+  let i=rows.findLastIndex(([at])=>at<=now);
+  if(i>=0&&rows[i][2]<=now)i=-1;
+  if(live){if(jump){liveSerial++;liveLine='';current.textContent='';cancel()}return}
+  if(loc!==i||jump){cancel();paint(i)}
+  if(voicing&&playing&&i>=0&&spoken!==i){
+   const until=rows[i][2]??rows[i+1]?.[0]??end??len;
+   say(rows[i][1],(until-now)/(player.getPlaybackRate?.()||1))
+  }
+ }
+ function muteOriginal(){
+  if(!live&&ready&&!player.isMuted()){player.mute();ownedMute=true}
+ }
+ if(!native){
+  paint(approx?-1:0);
+  speak.onclick=()=>{
+   if(voicing){stopReading();hint.textContent='';return}
+   if(!synth||!window.SpeechSynthesisUtterance||synth.getVoices().length&&!arabicVoice(synth)){
+    hint.textContent='لا يوجد صوت عربي على هذا الجهاز. ثبّت صوتًا عربيًا من إعدادات النطق.';return
+   }
+   voicing=true;speak.setAttribute('aria-pressed','true');speak.textContent='إيقاف الصوت';
+   hint.textContent=approx&&!live?'توقيت الشرح تقريبي':'';
+   if(live){if(liveLine)say(liveLine,6);return}
+   paint(loc);
+   if(ready){muteOriginal();player.playVideo();update()}
+   else hint.textContent='بانتظار تشغيل الفيديو…'
+  };
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+   external.href=url+'&t='+Math.floor(rows[i][0])+'s';
+   if(ready){player.seekTo(rows[i][0],true);player.playVideo();body.querySelector('details').open=false}
+   else{paint(i);hint.textContent='افتح الفيديو خارجيًا للمشاهدة من '+clock(rows[i][0])}
+  });
+  cinema.onclick=()=>setCinema(!film.classList.contains('az-wide'));
+ }
  function setCinema(on){
-  film.classList.toggle('az-wide',on);cinema.setAttribute('aria-pressed',String(on));cinema.setAttribute('aria-label',on?'العودة للحجم العادي':'تكبير مع النص العربي');
-  cinema.innerHTML=on?icon('close'):icon('expand');
+  film.classList.toggle('az-wide',on);
+  if(!cinema)return;
+  cinema.setAttribute('aria-pressed',String(on));cinema.setAttribute('aria-label',on?'العودة للحجم العادي':'تكبير مع النص العربي');
+  cinema.innerHTML=on?icon('close'):icon('expand')
  }
- cinema.onclick=()=>setCinema(!film.classList.contains('az-wide'));
  const key=e=>{if(e.key==='Escape')setCinema(false)};document.addEventListener('keydown',key);
- function fallback(){
-  if(closed)return;
-  if(track){hint.textContent='تعذّرت المزامنة. افتح النص الموقّت أدناه أو انتقل إلى الفيديو الخارجي.';transcript.open=true}
-  else transcript.open=true
- }
+ function fallback(){if(!closed&&!native){stopReading();hint.textContent='تعذّرت المزامنة. جرّب إعادة فتح الدرس أو افتح الفيديو خارجيًا.'}}
  const timeout=setTimeout(fallback,15500);
  window.academyYT().then(YT=>{
   if(closed)return;
   player=new YT.Player(frame,{events:{
    onReady({target}){
     if(closed)return;player=target;ready=true;clearTimeout(timeout);
+    if(native)return;
     hint.textContent='';
-    if(quiet.has(id))player.mute();
-    if(voicing)voiceMute();
-    if(track)timer=setInterval(update,140);
+    if(muted)player.mute();
+    if(voicing){muteOriginal();player.playVideo()}
+    timer=setInterval(update,140)
    },
    onStateChange({data}){
     if(closed)return;
     playing=data===1;
-    if(playing){update();if(voicing&&spoken!==loc)speakLine(loc)}
-    if(data===0||data===2)stopReading();
+    if(playing){update()}
+    else{cancel();if(live){liveSerial++;current.textContent='';liveLine=''}}
+    if(data===0){stopReading();stopLive()}
    },
-   onError(){if(closed)return;stopReading();fallback();hint.textContent='تعذّر تشغيل هذا الفيديو هنا. استخدم رابط المشاهدة الخارجي.'}
+   onError(){if(closed)return;clearTimeout(timeout);stopLive();fallback()}
   }})
  }).catch(fallback);
- if(!track&&!isArabic)transcript.open=true;
- function leave(){stopReading();if(ready)player.pauseVideo()}
+ function leave(){stopLive();stopReading();if(ready)player.pauseVideo()}
  window.addEventListener('pagehide',leave);
  dispose=()=>{
-  if(closed)return;closed=true;clearInterval(timer);clearTimeout(timeout);stopReading();
+  if(closed)return;closed=true;clearInterval(timer);clearTimeout(timeout);stopLive();stopReading();
   document.removeEventListener('keydown',key);window.removeEventListener('pagehide',leave);
   setCinema(false);player?.destroy?.()
+ };
+// Optional on-device English transcription for sources without a timed text track.
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const media=navigator.mediaDevices;
+ if(!native&&mode!=='translation'&&!music.has(id)&&window.top===window&&window.Translator&&SR?.available&&SR.install&&media?.setCaptureHandleConfig&&media.getDisplayMedia){
+  const toggle=document.createElement('button');
+  toggle.textContent='ترجمة مباشرة';toggle.className='az-live';toggle.setAttribute('aria-pressed','false');
+  cinema.before(toggle);
+  let stream,rec,translator,pending=false,originalMuted=false,epoch=0,latest=0;
+  const pair={sourceLanguage:'en',targetLanguage:'ar'};
+  const language={langs:['en-US'],processLocally:true};
+  const closeStream=s=>s?.getTracks().forEach(track=>track.stop());
+  stopLive=()=>{
+   if(!live&&!pending)return;
+   epoch++;liveSerial++;pending=false;
+   if(rec){rec.onend=rec.onerror=rec.onresult=null;rec.abort();rec=null}
+   closeStream(stream);stream=null;
+   translator?.destroy();translator=null;
+   try{media.setCaptureHandleConfig({handle:'',permittedOrigins:[]})}catch{}
+   if(live){stopReading();if(originalMuted&&!closed)player.mute()}
+   live=false;liveLine='';paint(loc);
+   toggle.textContent='ترجمة مباشرة';toggle.setAttribute('aria-pressed','false');toggle.disabled=false;hint.textContent=''
+  };
+  const fail=()=>{stopLive();if(!closed)hint.textContent='تعذّرت الترجمة المباشرة على هذا الجهاز. يمكنك استخدام «استمع بالعربية» لشرح الدرس.'};
+  toggle.onclick=async()=>{
+   if(live){stopLive();return}
+   if(!ready){hint.textContent='شغّل الفيديو أولًا ثم اختر الترجمة.';return}
+   if(!confirm('ترجمة تجريبية للكلام الإنجليزي على جهازك. قد يحتاج المتصفح إلى تنزيل حزم لغة. اختر تبويب الأكاديمية الحالي فقط وفعّل مشاركة صوت التبويب. لا تُحفظ المشاركة.'))return;
+   stopReading();pending=true;toggle.disabled=true;
+   const run=++epoch;
+   try{
+    const handle=crypto.randomUUID();
+    media.setCaptureHandleConfig({handle,permittedOrigins:[location.origin]});
+    const capture=await media.getDisplayMedia({video:true,audio:true,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude',systemAudio:'exclude'});
+    if(closed||run!==epoch){closeStream(capture);return}
+    stream=capture;
+    const [video]=stream.getVideoTracks(),[audio]=stream.getAudioTracks();
+    if(!audio||video.getCaptureHandle?.()?.handle!==handle){stopLive();hint.textContent='اختر تبويب الأكاديمية الحالي وفعّل مشاركة صوته.';return}
+    video.enabled=false;
+    video.oncapturehandlechange=()=>{if(video.getCaptureHandle()?.handle!==handle)stopLive()};
+    for(const track of stream.getTracks())track.onended=stopLive;
+    hint.textContent='جارٍ تجهيز الترجمة على الجهاز…';
+    const status=await SR.available(language);
+    if(run!==epoch)return;
+    if(status!=='available'&&!await SR.install(language))throw Error();
+    if(run!==epoch)return;
+    const tr=await window.Translator.create(pair);
+    if(run!==epoch){tr.destroy();return}
+    translator=tr;
+    rec=new SR();rec.lang='en-US';rec.processLocally=true;rec.continuous=true;rec.interimResults=true;
+    rec.onresult=async e=>{
+     if(!playing||!live||closed)return;
+     const results=Array.from(e.results).slice(e.resultIndex);
+     const done=results.some(r=>r.isFinal),input=results.filter(r=>!done||r.isFinal).map(r=>r[0].transcript).join(' ').trim();
+     if(!input||!done&&Date.now()-latest<850)return;
+     latest=Date.now();
+     const seq=++liveSerial;
+     try{
+      const translated=await tr.translate(input);
+      if(!live||closed||!playing||seq!==liveSerial)return;
+      current.hidden=false;current.textContent=translated;
+      if(done){liveLine=translated;say(translated,6)}
+     }catch{if(run===epoch)fail()}
+    };
+    rec.onerror=e=>{if(e.error!=='no-speech')fail()};
+    rec.onend=()=>{if(live&&!closed&&audio.readyState==='live')try{rec.start(audio)}catch{fail()}};
+    originalMuted=player.isMuted();
+    live=true;pending=false;rec.start(audio);
+    player.unMute();player.playVideo();current.hidden=false;current.textContent='';
+    hint.textContent='ترجمة آلية مباشرة من الإنجليزية';toggle.textContent='إيقاف الترجمة';toggle.disabled=false;toggle.setAttribute('aria-pressed','true')
+   }catch{if(run===epoch)fail()}
+  }
  }
 }
-return {connect,label,clear:()=>dispose()}
+return {connect,label,native:id=>nativeArabic.has(id),clear:()=>dispose()}
 })();

@@ -126,7 +126,7 @@ for(const line of syllabus.split('\n')){
  const l={name,goal,u,id:pad(lessons.length+1),tools:tools.split(' ').filter(Boolean),videos:videos.split(' ').filter(Boolean)};
  lessons.push(l);u.items.push(l);
 }
-const live=lessons.filter(l=>l.videos.length),n=live.length,clips=live.reduce((sum,l)=>sum+l.videos.length,0);
+let live=lessons.filter(l=>l.videos.length),n=live.length,clips=live.reduce((sum,l)=>sum+l.videos.length,0);
 const root='#azizi',url=l=>root+'/'+l.id;
 const models=l=>l.tools.map(t=>products[t]).join(' · ');
 const stateKey='dda-az-v1-';
@@ -135,29 +135,37 @@ function save(key,value){try{localStorage.setItem(stateKey+key,JSON.stringify(va
 const done=new Set(live.filter(l=>read('done',[]).includes(l.id)).map(l=>l.id));
 const review=read('review',{}),choices=['لم يُحدّد','اعتماد','استبعاد','بديل'];
 let last=live.find(l=>l.id===read('last','')),opened=new Set([1]),filter='',query='',lastTab=root;
-const count=()=>done.size+' من '+n;
+const state=l=>directory.state('azizi',l.id);
+const earned=()=>live.filter(l=>done.has(l.id)).length;
+function sync(){
+ live=lessons.filter(l=>l.videos.length&&state(l)!=='hidden');n=live.length;clips=live.reduce((sum,l)=>sum+l.videos.length,0);
+ if(last&&state(last)!=='open')last=null;
+}
+const count=()=>earned()+' من '+n;
 const label='برنامج العزيزي لتدريب أطباء الأسنان';
 const img='<img src="./assets/az-gt.jpg" alt="مجموعة Woodpecker Endo GT Pro">';
 const b=t=>`<bdi>${t}</bdi>`;
 const badge='<span class="az-badge">نسخة عرض</span>';
-function banner(){return `<a class="az-banner" href="#azizi"><div>${img}</div><div><small>تدريب عملاء العزيزي &nbsp; / &nbsp; نسخة عرض</small><strong>علاج الجذور بالروتاري مع ${b('Woodpecker')}</strong></div><span>استعراض البرنامج ←</span></a>`}
+function banner(){if(!directory.show('azizi'))return '';return `<a class="az-banner" ${directory.can('azizi')?'href="#azizi"':'aria-disabled="true"'}><div>${img}</div><div><small>تدريب عملاء العزيزي &nbsp; / &nbsp; نسخة عرض</small><strong>علاج الجذور بالروتاري مع ${b('Woodpecker')}</strong></div><span>${directory.can('azizi')?'استعراض البرنامج':'مغلق'}</span></a>`}
 function row(l){
+ if(state(l)!=='open')return '<div class="az-row" aria-disabled="true"><span class="az-num">'+l.id+'</span><strong>'+l.name+'</strong><small>مغلق</small></div>';
  return `<a class="az-row" href="${url(l)}"><span class="az-num ${done.has(l.id)?'az-done':''}">${done.has(l.id)?icon('tick'):l.id}</span><div><strong>${l.name}</strong><small>${b(models(l))} · ${azArabic.label(l)}</small></div><i>${icon('play')}</i></a>`
 }
 function search(q){
+ if(!directory.can('azizi'))return [];
  const hits=live.filter(l=>normalize(label+' Woodpecker Rotary Endodontics '+l.name+' '+models(l)+' '+l.u.name).includes(q));
  return q?hits.map(row):[`<a class="pick" href="#azizi">${icon('book')}${label}</a>`]
 }
-const progress=()=>`<a class="record" href="#azizi"><div>${label}<span>${count()}</span></div><progress max="${n}" value="${done.size}"></progress></a>`;
+const progress=()=>!directory.can('azizi')?'':`<a class="record" href="#azizi"><div>${label}<span>${count()}</span></div><progress max="${n}" value="${earned()}"></progress></a>`;
 function hero(){
- const start=last||live[0];
+ const start=last||live.find(l=>state(l)==='open');
  return `<section class="az-hero"><div class="az-copy">
  <div class="az-eyebrow">${badge} برنامج تدريب عملاء العزيزي</div>
  <h1>علاج الجذور بالروتاري</h1>
  <div class="az-en"><bdi dir="ltr">Woodpecker Endodontics Masterclass</bdi></div>
  <p>من تشخيص الحالة إلى حشو القنوات. شاهد الأجهزة أثناء التشغيل وتابع قرارات الأطباء في حالات سريرية.</p>
- <div class="az-cta"><a href="${url(start)}" class="az-btn">${icon('play')}${last?'متابعة الدرس '+start.id:'شاهد الدرس الأول'}</a><span>${units.length} وحدة &nbsp;·&nbsp; ${n} درسًا مرئيًا</span></div>
- </div><div class="az-image">${img}</div></section>`
+ <div class="az-cta">${start?`<a href="${url(start)}" class="az-btn">${icon('play')}${last?'متابعة الدرس '+start.id:'ابدأ المشاهدة'}</a>`:''}<span>${units.filter(u=>u.items.some(l=>state(l)!=='hidden')).length} وحدة &nbsp;·&nbsp; ${n} درسًا مرئيًا</span></div>
+ </div><div class="az-image"><div class="az-reel">${[['gt','Endo GT Pro'],['pex','Ai-Pex'],['3','Endo 3'],['fi','Fi-G']].map(([src,title])=>`<figure><img src="./assets/az-${src}.jpg" alt=""><figcaption dir="ltr">${title}</figcaption></figure>`).join('')}</div></div><button class="az-motion" aria-label="إيقاف عرض الأجهزة"></button></section>`
 }
 function lesson(main,l){
  last=l;save('last',l.id);
@@ -169,7 +177,6 @@ function lesson(main,l){
  <div class="az-notes"><small>العزيزي &nbsp; / &nbsp; الوحدة ${pad(l.u.num)}</small>
  <h1>${l.name}</h1><div class="az-tools">${info}</div><p>${l.goal}</p>
  ${l.videos.length>1?`<div class="az-alt">${l.videos.map((id,i)=>`<button data-az-video="${i}">${icon('play')}${i?'عرض الشركة':'الشرح العربي'}</button>`).join('')}</div>`:''}
- <p class="az-fine">لرؤية النص أسفل الفيديو عند التكبير، استخدم زر التكبير بجوار الشرح العربي.</p>
  <button class="az-btn" id="az-mark"></button><div id="az-total" role="status"></div></div></article>`;
  function choose(i){
  const id=l.videos[i];
@@ -191,8 +198,8 @@ let spokenOnly=false;
 function list(main,videoOnly){
  const host=$('#az-content');
  host.innerHTML=`<div class="az-layout"><aside class="az-side"><h2>${videoOnly?'مكتبة الفيديو':'منهج البرنامج'}</h2>
- <p>${videoOnly?clips+' مقطعًا ضمن '+n+' درسًا. تفتح بعض الدروس على فصل محدّد من المحاضرة.':'الخطة تشمل '+lessons.length+' موضوعًا، منها '+n+' درسًا بالفيديو والباقي مقترح للمراجعة.'}</p>
- <div class="az-stat"><strong>إنجازك</strong><b>${count()}</b></div><progress aria-label="تقدّم البرنامج" max="${n}" value="${done.size}"></progress>
+ <p>${videoOnly?clips+' مقطعًا ضمن '+n+' درسًا. تفتح بعض الدروس على فصل محدّد من المحاضرة.':'الخطة تشمل '+lessons.filter(l=>state(l)!=='hidden').length+' موضوعًا، منها '+n+' درسًا بالفيديو والباقي مقترح للمراجعة.'}</p>
+ <div class="az-stat"><strong>إنجازك</strong><b>${count()}</b></div><progress aria-label="تقدّم البرنامج" max="${n}" value="${earned()}"></progress>
  <label class="az-find">${icon('search')}<input type="search" aria-label="ابحث في البرنامج" id="az-q" placeholder="ابحث عن درس أو جهاز"></label>
  <select aria-label="تصفية حسب الجهاز أو المادة" id="az-filter"><option value="">كل الأجهزة والمواد</option>${equipment.map(([g,items])=>`<optgroup label="${g}">${Object.entries(items).filter(([key])=>!videoOnly||live.some(l=>l.tools.includes(key))).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</optgroup>`).join('')}</select>
  <label class="az-speech-filter"><input type="checkbox" id="az-spoken">صوت عربي أو ترجمة للكلام فقط</label>
@@ -205,7 +212,7 @@ function list(main,videoOnly){
  clear.hidden=!filtered;
  const list=$('#az-list');
  list.innerHTML=units.map(u=>{
- const matches=u.items.filter(l=>(!spoken.checked||l.videos.length&&['صوت عربي','ترجمة عربية متزامنة'].includes(azArabic.label(l)))&&(!filter||l.tools.includes(filter))&&normalize(l.name+' '+l.goal+' '+u.name+' '+models(l)+' Woodpecker').includes(q));
+ const matches=u.items.filter(l=>state(l)!=='hidden'&&(!spoken.checked||l.videos.length&&['صوت عربي','ترجمة عربية متزامنة'].includes(azArabic.label(l)))&&(!filter||l.tools.includes(filter))&&normalize(l.name+' '+l.goal+' '+u.name+' '+models(l)+' Woodpecker').includes(q));
  const available=matches.filter(l=>l.videos.length),planned=matches.filter(l=>!l.videos.length);
  if(!matches.length||videoOnly&&!available.length)return '';
  const title=`<span class="az-index">${pad(u.num)}</span><h2>${u.name}</h2>`;
@@ -261,8 +268,12 @@ function render(main,no,previous){
  ${hero()}
  <div id="az-tabs">${[['','المنهج','list'],['/videos','الفيديوهات','video'],['/products','مراجعة المنتجات','grid']].map(([to,title,ic])=>`<a href="${root+to}" aria-current="${root+to===tab||to==='/videos'&&no==='arabic'?'page':'false'}">${icon(ic)}${title}</a>`).join('')}</div>
  <div id="az-content"></div>
- <div class="az-source">الأجهزة والمواد مقترحة وتخضع لمراجعة العزيزي. &nbsp; <a href="https://www.physicsforceps.com/woodpecker-endo-gt-pro-endo-motor-with-built-in-apex-locator" target="_blank" rel="noopener">صورة الجهاز · GoldenDent ↗</a></div>`;
+ <div class="az-source">الأجهزة والمواد مقترحة وتخضع لمراجعة العزيزي. &nbsp; <a href="https://www.physicsforceps.com/woodpecker-endo-gt-pro-endo-motor-with-built-in-apex-locator" target="_blank" rel="noopener">GoldenDent</a> · <a target="_blank" rel="noopener" href="https://www.go-dentaire.com/3407-aipex-woodpecker-dte-localisteur-apex.html">Go Dentaire</a> · <a target="_blank" rel="noopener" href="https://pinkblue.in/woodpecker-endo-3-ultrasonic-endo-activator">PinkBlue</a> · <a target="_blank" rel="noopener" href="https://royaldentshop.com/products/woodpecker-gutta-percha-obturation-system-fi-g">Royal Dent</a></div>`;
+ const motion=main.querySelector('.az-motion'),reel=main.querySelector('.az-reel');
+ let pause=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function updateMotion(){reel.classList.toggle('paused',pause);motion.innerHTML=icon(pause?'play':'pause');motion.setAttribute('aria-label',pause?'تشغيل عرض الأجهزة':'إيقاف عرض الأجهزة')}
+ motion.onclick=()=>{pause=!pause;updateMotion()};updateMotion();
  if(no==='products'){filter=query='';equipmentReview()}else list(main,no==='videos'||no==='arabic')
 }
-return {render,banner,progress,search}
+return {render,banner,progress,search,lessons,sync}
 })();
