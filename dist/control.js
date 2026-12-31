@@ -53,10 +53,14 @@ window.directory=(()=>{
  }
  function draw(){
   const az=group==='azizi';
-  const lessons=az?azizi.lessons.map(l=>[l.id,l.name,l.videos]):courses[group].lessons.map((l,i)=>[stableIndex(group,i)+1,l.title]);
+  const lessons=az?azizi.lessons.map(l=>[l.id,l.name,l.videos]):courses[group].lessons.map((l,i)=>[stableIndex(group,i)+1,l.title,clinics[group]?.hasTracks?[l.video,l.alternative?.video].filter(Boolean):undefined]);
   q('.ac-editor').innerHTML='<div class="ac-line ac-parent"><strong>'+esc(title(group))+'</strong>'+select(group,title(group))+'</div><p>الإغلاق يُبقي العنوان ظاهرًا ويمنع فتحه. الإخفاء يزيله من القوائم. حالة الكورس تسري على كل دروسه.</p><div class="ac-tools"><input type="search" placeholder="ابحث في الدروس" aria-label="البحث في الدروس"><button data-bulk="closed">إغلاق الكل</button><button data-bulk="open">فتح الكل</button></div><div class="ac-list">'+lessons.map(([id,name,videos])=>{
-   const vid=videos?.find(v=>!azArabic.native(v));
-   return '<div class="ac-line"><div><span>'+pad(id)+'</span> '+esc(name)+(vid?'<div class="ac-file"><label>ملف الترجمة '+(draft.captions[vid]?'✓':'SRT / VTT')+'<input type="file" accept=".srt,.vtt" data-vid="'+vid+'"></label>'+(draft.captions[vid]?'<button data-remove="'+vid+'">إزالة</button>':'')+'</div>':videos?' <small>· '+(videos.length?'صوت عربي':'موضوع مقترح')+'</small>':'')+'</div>'+select(group+'/'+id,name,videos?.length===0)+'</div>'
+   const slots=videos?.filter(v=>!azArabic.native(v));
+   const uploads=slots?.map((vid,j)=>{
+    const caption=slots.length>1?'ترجمة الفيديو '+(j+1):'ملف الترجمة';
+    return '<div class="ac-file"><label>'+caption+' '+(draft.captions[vid]?'✓':'SRT / VTT')+'<input type="file" accept=".srt,.vtt" data-vid="'+vid+'"></label>'+(draft.captions[vid]?'<button data-remove="'+vid+'">إزالة</button>':'')+'</div>'
+   }).join('');
+   return '<div class="ac-line"><div><span>'+pad(id)+'</span> '+esc(name)+(uploads||(videos?' <small>· '+(videos.length?'صوت عربي':'موضوع مقترح')+'</small>':''))+'</div>'+select(group+'/'+id,name,videos?.length===0)+'</div>'
   }).join('')+'</div>';
   q('.ac-tools input').oninput=e=>{for(const el of modal.querySelectorAll('.ac-list .ac-line'))el.hidden=!normalize(el.firstChild.textContent).includes(normalize(e.target.value))};
   for(const btn of modal.querySelectorAll('[data-bulk]'))btn.onclick=()=>{

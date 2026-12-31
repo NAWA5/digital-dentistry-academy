@@ -629,5 +629,663 @@ window.clinicalCourses={
    }
   ],
   "desc": "تابع مراحل علاج الجذور من التشخيص والعزل إلى الحشو، وتعلّم استخدام محدد الذروة الإلكتروني من خلال عروض عملية وحالات سريرية."
+ },
+ "whitening": {
+  "id": "whitening",
+  "num": 10,
+  "label": "Teeth Whitening",
+  "title": "تبييض الأسنان",
+  "image": "assets/whitening.webp",
+  "desc": "تعلّم تقييم لون الأسنان، وقارن التبييض المنزلي والعيادي والداخلي، ثم ناقش حالات التفلور والتصبغات العميقة.",
+  "lessons": [
+   {
+    "number": 1,
+    "section": "تقييم اللون واختيار الحالة",
+    "title": "لماذا يتغيّر لون الأسنان؟ الفرق بين التلميع والتبييض",
+    "keywords": "تصبغات داخلية خارجية tooth discoloration extrinsic intrinsic polishing",
+    "goal": "أسناني · 2024  ·  Booster Prep Dentistry · 2024 · 0:13–3:55",
+    "video": "QVs2XqoOdbg",
+    "videoTitle": "أسناني · 2024",
+    "year": 2024,
+    "option": "الشرح العربي",
+    "alternative": {
+     "video": "KQpgiSd7TY8",
+     "videoTitle": "Booster Prep Dentistry · 2024 · 0:13–3:55",
+     "year": 2024,
+     "option": "تصنيف التصبغات",
+     "start": 13,
+     "end": 235
+    }
+   },
+   {
+    "number": 2,
+    "section": "تقييم اللون واختيار الحالة",
+    "title": "تسجيل درجة اللون قبل العلاج ومقارنة درجات الدليل اللوني",
+    "keywords": "shade selection guide vita إضاءة تصوير",
+    "goal": "د. محمد الزهيري · 2024 · 33:37–38:31  ·  Two Dentists · 2021",
+    "video": "59gbnNhl1kg",
+    "videoTitle": "د. محمد الزهيري · 2024 · 33:37–38:31",
+    "year": 2024,
+    "option": "الإضاءة ووضعية المريض",
+    "start": 2017,
+    "end": 2311,
+    "alternative": {
+     "video": "Ec36R58hitU",
+     "videoTitle": "Two Dentists · 2021",
+     "year": 2021,
+     "option": "عرض عملي"
+    }
+   },
+   {
+    "number": 3,
+    "section": "تقييم اللون واختيار الحالة",
+    "title": "التبييض الداخلي والخارجي وكيف تعمل المواد المبيّضة",
+    "keywords": "peroxide whitening agents bleaching بيروكسيد",
+    "goal": "Booster Prep Dentistry · 2024 · 3:55–9:22  ·  أ.د. كارينا مهنا زغيب · 2020",
+    "video": "KQpgiSd7TY8",
+    "videoTitle": "Booster Prep Dentistry · 2024 · 3:55–9:22",
+    "year": 2024,
+    "option": "مواد التبييض",
+    "start": 235,
+    "end": 562,
+    "alternative": {
+     "video": "SVx5RK1JgO8",
+     "videoTitle": "أ.د. كارينا مهنا زغيب · 2020",
+     "year": 2020,
+     "option": "محاضرة متكاملة"
+    }
+   },
+   {
+    "number": 4,
+    "section": "تقييم اللون واختيار الحالة",
+    "title": "الاختيار بين التبييض في العيادة والمنزل والمنتجات الجاهزة",
+    "keywords": "home office OTC",
+    "goal": "د. عبد السلام محمد · 2025  ·  South African Dental Association · 2025 · 6:04–8:52",
+    "video": "8uTiLpbT8iE",
+    "videoTitle": "د. عبد السلام محمد · 2025",
+    "year": 2025,
+    "option": "الشرح العربي",
+    "alternative": {
+     "video": "zdW11G3aT6w",
+     "videoTitle": "South African Dental Association · 2025 · 6:04–8:52",
+     "year": 2025,
+     "option": "مقارنة المنتجات",
+     "start": 364,
+     "end": 532
+    }
+   },
+   {
+    "number": 5,
+    "section": "تقييم اللون واختيار الحالة",
+    "title": "تخطيط التبييض قبل ترميم الأسنان الأمامية",
+    "keywords": "pre restorative bleaching حشوات ترميمات",
+    "goal": "Protrusive · Wyman Chan · 2025 · 4:35–8:38  ·  Protrusive · Wyman Chan · 2026 · 11:55–18:35",
+    "video": "K-rlUR-luyI",
+    "videoTitle": "Protrusive · Wyman Chan · 2025 · 4:35–8:38",
+    "year": 2025,
+    "option": "مناقشة حالة",
+    "start": 275,
+    "end": 518,
+    "alternative": {
+     "video": "1PyL-dXRVHo",
+     "videoTitle": "Protrusive · Wyman Chan · 2026 · 11:55–18:35",
+     "year": 2026,
+     "option": "النخور الأمامية",
+     "start": 715,
+     "end": 1115
+    }
+   },
+   {
+    "number": 6,
+    "section": "التبييض المنزلي بإشراف الطبيب",
+    "title": "تصنيع قالب التبييض الخاص بالمريض",
+    "keywords": "tray fabrication vacuum forming قالب تفريغ",
+    "goal": "Ultradent · 2025  ·  Very Nice Smile Dental · 2023",
+    "video": "OFPKkvidMv0",
+    "videoTitle": "Ultradent · 2025",
+    "year": 2025,
+    "option": "عرض الشركة",
+    "alternative": {
+     "video": "ALW7IFl-dVg",
+     "videoTitle": "Very Nice Smile Dental · 2023",
+     "year": 2023,
+     "option": "التشكيل على نموذج"
+    }
+   },
+   {
+    "number": 7,
+    "section": "التبييض المنزلي بإشراف الطبيب",
+    "title": "توزيع الجل داخل القالب وتركيبه وتنظيفه",
+    "keywords": "custom tray gel opalescence",
+    "goal": "د. عدي حميد · 2022  ·  Very Nice Smile Dental · 2022",
+    "video": "J3AgebJCwIs",
+    "videoTitle": "د. عدي حميد · 2022",
+    "year": 2022,
+    "option": "الشرح العربي",
+    "alternative": {
+     "video": "q8uFu6MBvuA",
+     "videoTitle": "Very Nice Smile Dental · 2022",
+     "year": 2022,
+     "option": "العرض السريري"
+    }
+   },
+   {
+    "number": 8,
+    "section": "التبييض المنزلي بإشراف الطبيب",
+    "title": "التبييض من دون قالب وحدود استخدامه",
+    "keywords": "trayless whitening",
+    "goal": "Protrusive · Wyman Chan · 2026 · 10:27–15:37  ·  Protrusive · Wyman Chan · 2026 · 24:43–29:05",
+    "video": "aAAoUxTIkxo",
+    "videoTitle": "Protrusive · Wyman Chan · 2026 · 10:27–15:37",
+    "year": 2026,
+    "option": "التعريف بالتقنية",
+    "start": 627,
+    "end": 937,
+    "alternative": {
+     "video": "aAAoUxTIkxo",
+     "videoTitle": "Protrusive · Wyman Chan · 2026 · 24:43–29:05",
+     "year": 2026,
+     "option": "متى تُستبعد؟",
+     "start": 1483,
+     "end": 1745
+    }
+   },
+   {
+    "number": 9,
+    "section": "التبييض داخل العيادة",
+    "title": "تجهيز المريض وعزل اللثة بالحاجز الضوئي",
+    "keywords": "gingival barrier isolation عزل الأنسجة الرخوة",
+    "goal": "مروة شاكر · 2024  ·  Shannon Pace Brinker · 2021",
+    "video": "0cjXpLnFlcc",
+    "videoTitle": "مروة شاكر · 2024",
+    "year": 2024,
+    "option": "خطوات الجلسة بالعربية",
+    "alternative": {
+     "video": "qpLyDCY4wi8",
+     "videoTitle": "Shannon Pace Brinker · 2021",
+     "year": 2021,
+     "option": "تطبيق الحاجز"
+    }
+   },
+   {
+    "number": 10,
+    "section": "التبييض داخل العيادة",
+    "title": "مزج جل Opalescence Boost وتطبيقه في العيادة",
+    "keywords": "ultradent اوبالسنس",
+    "goal": "Dentmake · 2025  ·  Ultradent · 2021",
+    "video": "Jhz1sIaPCxM",
+    "videoTitle": "Dentmake · 2025",
+    "year": 2025,
+    "option": "تطبيق سريري",
+    "alternative": {
+     "video": "iPuvk8I4qcw",
+     "videoTitle": "Ultradent · 2021",
+     "year": 2021,
+     "option": "عرض الشركة"
+    }
+   },
+   {
+    "number": 11,
+    "section": "التبييض داخل العيادة",
+    "title": "جلسة تبييض بنظام Zoom وتعليمات ما بعد الجلسة",
+    "keywords": "philips زوم",
+    "goal": "Zoom Bleaching · 2025  ·  Dental Procedures Explained · 2023",
+    "video": "K36Lj5CkFX8",
+    "videoTitle": "Zoom Bleaching · 2025",
+    "year": 2025,
+    "option": "شرح الجلسة",
+    "alternative": {
+     "video": "I5TqzHImDGk",
+     "videoTitle": "Dental Procedures Explained · 2023",
+     "year": 2023,
+     "option": "عرض عملي"
+    }
+   },
+   {
+    "number": 12,
+    "section": "التبييض داخل العيادة",
+    "title": "حساسية الأسنان أثناء التبييض وبعده",
+    "keywords": "sensitivity تحسس",
+    "goal": "South African Dental Association · 2025 · 8:52–11:49  ·  Protrusive · Wyman Chan · 2026 · 19:17–24:43",
+    "video": "zdW11G3aT6w",
+    "videoTitle": "South African Dental Association · 2025 · 8:52–11:49",
+    "year": 2025,
+    "option": "مواجهة الحساسية",
+    "start": 532,
+    "end": 709,
+    "alternative": {
+     "video": "aAAoUxTIkxo",
+     "videoTitle": "Protrusive · Wyman Chan · 2026 · 19:17–24:43",
+     "year": 2026,
+     "option": "مناقشة سريرية",
+     "start": 1157,
+     "end": 1483
+    }
+   },
+   {
+    "number": 13,
+    "section": "تبييض السن المفرد بعد علاج الجذور",
+    "title": "سن واحد داكن اللون، متى نختار التبييض الداخلي؟",
+    "keywords": "non vital endodontic bleaching",
+    "goal": "طب الأسنان مباشر · 2025  ·  Protrusive · Wyman Chan · 2025 · 30:30–38:12",
+    "video": "ipsdrrSE4CE",
+    "videoTitle": "طب الأسنان مباشر · 2025",
+    "year": 2025,
+    "option": "التبييض الداخلي",
+    "alternative": {
+     "video": "K-rlUR-luyI",
+     "videoTitle": "Protrusive · Wyman Chan · 2025 · 30:30–38:12",
+     "year": 2025,
+     "option": "مقارنة الخيارات",
+     "start": 1830,
+     "end": 2292
+    }
+   },
+   {
+    "number": 14,
+    "section": "تبييض السن المفرد بعد علاج الجذور",
+    "title": "تقييم التكلّس وتغيّر اللون بعد المعالجة اللبيّة",
+    "keywords": "calcific metamorphosis pulp endodontics",
+    "goal": "Protrusive · AJ Ray-Chaudhuri · 2023 · 13:02–21:22  ·  Beyond the Terminus · 2025",
+    "video": "mEHIypt-WW4",
+    "videoTitle": "Protrusive · AJ Ray-Chaudhuri · 2023 · 13:02–21:22",
+    "year": 2023,
+    "option": "تكلّس اللب",
+    "start": 782,
+    "end": 1282,
+    "alternative": {
+     "video": "Zc9mw7MzXDY",
+     "videoTitle": "Beyond the Terminus · 2025",
+     "year": 2025,
+     "option": "حالة بعد علاج الجذور"
+    }
+   },
+   {
+    "number": 15,
+    "section": "تبييض السن المفرد بعد علاج الجذور",
+    "title": "التبييض التدريجي وتقنية التبييض من الداخل والخارج",
+    "keywords": "walking bleach inside outside",
+    "goal": "İsmail Davut Çapar · 2020  ·  Protrusive · AJ Ray-Chaudhuri · 2023 · 7:21–17:45",
+    "video": "wmQs7yI8htE",
+    "videoTitle": "İsmail Davut Çapar · 2020",
+    "year": 2020,
+    "option": "عرض خطوة بخطوة",
+    "alternative": {
+     "video": "5Pl238679j4",
+     "videoTitle": "Protrusive · AJ Ray-Chaudhuri · 2023 · 7:21–17:45",
+     "year": 2023,
+     "option": "تقنية الداخل والخارج",
+     "start": 441,
+     "end": 1065
+    }
+   },
+   {
+    "number": 16,
+    "section": "تبييض السن المفرد بعد علاج الجذور",
+    "title": "ترميم فتحة الدخول ومراجعة أخطاء التبييض الداخلي",
+    "keywords": "access cavity restoration",
+    "goal": "Protrusive · AJ Ray-Chaudhuri · 2023 · 17:45–23:21  ·  Protrusive · AJ Ray-Chaudhuri · 2023 · 27:21–33:08",
+    "video": "5Pl238679j4",
+    "videoTitle": "Protrusive · AJ Ray-Chaudhuri · 2023 · 17:45–23:21",
+    "year": 2023,
+    "option": "ترميم الفتحة",
+    "start": 1065,
+    "end": 1401,
+    "alternative": {
+     "video": "5Pl238679j4",
+     "videoTitle": "Protrusive · AJ Ray-Chaudhuri · 2023 · 27:21–33:08",
+     "year": 2023,
+     "option": "تفادي الأخطاء",
+     "start": 1641,
+     "end": 1988
+    }
+   },
+   {
+    "number": 17,
+    "section": "حالات متقدّمة ومتابعة النتائج",
+    "title": "البقع البيضاء بعد التقويم وخيارات تحسين اللون",
+    "keywords": "white spot orthodontics تقويم",
+    "goal": "Protrusive · Wyman Chan · 2026 · 6:55–11:55  ·  Protrusive · Wyman Chan · 2025 · 23:58–29:55",
+    "video": "1PyL-dXRVHo",
+    "videoTitle": "Protrusive · Wyman Chan · 2026 · 6:55–11:55",
+    "year": 2026,
+    "option": "مناقشة حالة",
+    "start": 415,
+    "end": 715,
+    "alternative": {
+     "video": "K-rlUR-luyI",
+     "videoTitle": "Protrusive · Wyman Chan · 2025 · 23:58–29:55",
+     "year": 2025,
+     "option": "تمييز أسباب البقع",
+     "start": 1438,
+     "end": 1795
+    }
+   },
+   {
+    "number": 18,
+    "section": "حالات متقدّمة ومتابعة النتائج",
+    "title": "التفلور السني وتقييم الحاجة إلى السحل الدقيق للمينا",
+    "keywords": "fluorosis microabrasion",
+    "goal": "د. محمد عبد المنعم · 2025 · 25:46–31:52  ·  د. ألكسندر نيشيدا · 2026",
+    "video": "W-4R3igEwl4",
+    "videoTitle": "د. محمد عبد المنعم · 2025 · 25:46–31:52",
+    "year": 2025,
+    "option": "حالة ومتابعة لأربع سنوات",
+    "start": 1546,
+    "end": 1912,
+    "alternative": {
+     "video": "aQkXb7tfETg",
+     "videoTitle": "د. ألكسندر نيشيدا · 2026",
+     "year": 2026,
+     "option": "التبييض والسحل الدقيق"
+    }
+   },
+   {
+    "number": 19,
+    "section": "حالات متقدّمة ومتابعة النتائج",
+    "title": "تصبغات التتراسيكلين ومناقشة بدائل القشور الخزفية",
+    "keywords": "tetracycline veneers فينير",
+    "goal": "Protrusive · Wyman Chan · 2026 · 36:23–46:23",
+    "video": "1PyL-dXRVHo",
+    "videoTitle": "Protrusive · Wyman Chan · 2026 · 36:23–46:23",
+    "year": 2026,
+    "start": 2183,
+    "end": 2783
+   },
+   {
+    "number": 20,
+    "section": "حالات متقدّمة ومتابعة النتائج",
+    "title": "مراجعة تغيّر درجة اللون والمحافظة على النتيجة",
+    "keywords": "aftercare maintenance",
+    "goal": "Protrusive · Wyman Chan · 2026 · 50:02–56:16  ·  South African Dental Association · 2025 · 11:49–15:00",
+    "video": "aAAoUxTIkxo",
+    "videoTitle": "Protrusive · Wyman Chan · 2026 · 50:02–56:16",
+    "year": 2026,
+    "option": "متابعة حالة من A3.5 إلى B1",
+    "start": 3002,
+    "end": 3376,
+    "alternative": {
+     "video": "zdW11G3aT6w",
+     "videoTitle": "South African Dental Association · 2025 · 11:49–15:00",
+     "year": 2025,
+     "option": "المحافظة على اللون",
+     "start": 709,
+     "end": 900
+    }
+   }
+  ],
+  "hasTracks": true
+ },
+ "depigmentation": {
+  "id": "depigmentation",
+  "num": 11,
+  "label": "Gum Depigmentation",
+  "title": "إزالة تصبغات اللثة",
+  "image": "assets/depigmentation.webp",
+  "desc": "ميّز أسباب تصبّغ اللثة، وشاهد تقنيات التقشير والجراحة والليزر، ثم قارن النتائج وناقش احتمال عودة التصبّغ.",
+  "lessons": [
+   {
+    "number": 1,
+    "section": "تشخيص التصبغات قبل التدخل التجميلي",
+    "title": "اللثة الداكنة، متى يكون اللون طبيعيًا؟",
+    "keywords": "اللثة السوداء melanin physiological",
+    "goal": "د. عصام السعدني · 2023  ·  FMS Dental · Dr. Preeti · 2026 · 0:30–2:00",
+    "video": "mbrgxcqEYHk",
+    "videoTitle": "د. عصام السعدني · 2023",
+    "year": 2023,
+    "option": "الشرح العربي",
+    "alternative": {
+     "video": "R69SMFUwVs4",
+     "videoTitle": "FMS Dental · Dr. Preeti · 2026 · 0:30–2:00",
+     "year": 2026,
+     "option": "مقدمة في التصبغات",
+     "start": 30,
+     "end": 120
+    }
+   },
+   {
+    "number": 2,
+    "section": "تشخيص التصبغات قبل التدخل التجميلي",
+    "title": "الفحص السريري للتصبغ الموضعي والتصبغ المنتشر",
+    "keywords": "focal diffuse oral medicine",
+    "goal": "د. وضّاح الحاج · 2025  ·  Medi Study Go · 2025 · 0:22–3:24",
+    "video": "iCF8qn-CIhE",
+    "videoTitle": "د. وضّاح الحاج · 2025",
+    "year": 2025,
+    "option": "محاضرة طب الفم",
+    "alternative": {
+     "video": "FCWEIz1ym6M",
+     "videoTitle": "Medi Study Go · 2025 · 0:22–3:24",
+     "year": 2025,
+     "option": "مسار التشخيص",
+     "start": 22,
+     "end": 204
+    }
+   },
+   {
+    "number": 3,
+    "section": "تشخيص التصبغات قبل التدخل التجميلي",
+    "title": "تأثير الأدوية والتدخين والالتهابات في لون اللثة",
+    "keywords": "medication smoker melanosis",
+    "goal": "د. ستيفن روث · 2023 · 5:17–11:19  ·  Medi Study Go · 2025 · 3:24–5:02",
+    "video": "yflSpO9q0Wg",
+    "videoTitle": "د. ستيفن روث · 2023 · 5:17–11:19",
+    "year": 2023,
+    "option": "أسباب مكتسبة",
+    "start": 317,
+    "end": 679,
+    "alternative": {
+     "video": "FCWEIz1ym6M",
+     "videoTitle": "Medi Study Go · 2025 · 3:24–5:02",
+     "year": 2025,
+     "option": "مراجعة التاريخ المرضي",
+     "start": 204,
+     "end": 302
+    }
+   },
+   {
+    "number": 4,
+    "section": "تشخيص التصبغات قبل التدخل التجميلي",
+    "title": "التصبغات المرتبطة بأمراض جهازية",
+    "keywords": "systemic pigmentation Addison أديسون",
+    "goal": "Medi Study Go · 2025 · 5:02–7:40  ·  د. وضّاح الحاج · 2025",
+    "video": "FCWEIz1ym6M",
+    "videoTitle": "Medi Study Go · 2025 · 5:02–7:40",
+    "year": 2025,
+    "option": "التشخيص التفريقي",
+    "start": 302,
+    "end": 460,
+    "alternative": {
+     "video": "kBJcfvqbbgk",
+     "videoTitle": "د. وضّاح الحاج · 2025",
+     "year": 2025,
+     "option": "محاضرة أمراض الفم"
+    }
+   },
+   {
+    "number": 5,
+    "section": "تشخيص التصبغات قبل التدخل التجميلي",
+    "title": "وشم الأملغم والتمييز بين الآفات المصطبغة",
+    "keywords": "amalgam tattoo آفة",
+    "goal": "د. ستيفن روث · 2023 · 26:23–29:05  ·  Dental Ease Academy · 2026",
+    "video": "yflSpO9q0Wg",
+    "videoTitle": "د. ستيفن روث · 2023 · 26:23–29:05",
+    "year": 2023,
+    "option": "وشم الأملغم",
+    "start": 1583,
+    "end": 1745,
+    "alternative": {
+     "video": "ZvM6aEcZSWo",
+     "videoTitle": "Dental Ease Academy · 2026",
+     "year": 2026,
+     "option": "حالات تشخيصية"
+    }
+   },
+   {
+    "number": 6,
+    "section": "تشخيص التصبغات قبل التدخل التجميلي",
+    "title": "الميلانوما الفموية ومتى تستدعي الآفة تقييمًا اختصاصيًا؟",
+    "keywords": "oral melanoma biopsy خزعة إحالة",
+    "goal": "د. ستيفن روث · 2023 · 15:49–21:50",
+    "video": "yflSpO9q0Wg",
+    "videoTitle": "د. ستيفن روث · 2023 · 15:49–21:50",
+    "year": 2023,
+    "start": 949,
+    "end": 1310
+   },
+   {
+    "number": 7,
+    "section": "اختيار الحالة ومقارنة التقنيات",
+    "title": "متى تناسب إزالة التصبغ المريض؟",
+    "keywords": "indications contraindications استطباب موانع",
+    "goal": "د. عبير الأسدي · 2022  ·  د. نيهال ديفكار · 2025",
+    "video": "-5Eurz3oumw",
+    "videoTitle": "د. عبير الأسدي · 2022",
+    "year": 2022,
+    "option": "شرح اختصاصية اللثة",
+    "alternative": {
+     "video": "oHmXXN5QVgg",
+     "videoTitle": "د. نيهال ديفكار · 2025",
+     "year": 2025,
+     "option": "تقييم الحالة"
+    }
+   },
+   {
+    "number": 8,
+    "section": "اختيار الحالة ومقارنة التقنيات",
+    "title": "المقارنة بين التقشير بالمشرط والأدوات الدوّارة والليزر",
+    "keywords": "gingival peeling scalpel laser bur",
+    "goal": "Advanced Orthodontic Clinic · 2025  ·  د. وضّاح الحاج · 2021",
+    "video": "0aqTHp4gfY0",
+    "videoTitle": "Advanced Orthodontic Clinic · 2025",
+    "year": 2025,
+    "option": "مقارنة التقنيات",
+    "alternative": {
+     "video": "SOJA6IUJzf8",
+     "videoTitle": "د. وضّاح الحاج · 2021",
+     "year": 2021,
+     "option": "محاضرة جراحة اللثة"
+    }
+   },
+   {
+    "number": 9,
+    "section": "التقنيات الجراحية والميكانيكية",
+    "title": "استئصال الظهارة المصطبغة ومراجعة حالة سريرية",
+    "keywords": "epithelial excision scalpel مشرط",
+    "goal": "د. بسمة فتحي العنبري · 2017",
+    "video": "0AsijV3EDN4",
+    "videoTitle": "د. بسمة فتحي العنبري · 2017",
+    "year": 2017
+   },
+   {
+    "number": 10,
+    "section": "التقنيات الجراحية والميكانيكية",
+    "title": "السحل الميكانيكي بالسنبلة الماسية",
+    "keywords": "diamond bur abrasion إزالة ميكانيكية",
+    "goal": "د. أكاش أكينوار · 2013",
+    "video": "6KXQuR9bfuM",
+    "videoTitle": "د. أكاش أكينوار · 2013",
+    "year": 2013
+   },
+   {
+    "number": 11,
+    "section": "التقنيات الجراحية والميكانيكية",
+    "title": "مقارنة الجراحة الكهربائية والليزر في حالة واحدة",
+    "keywords": "electrosurgery electrocautery كي كهربائي",
+    "goal": "د. مايـور كوشيك · Perio Subharti · 2022",
+    "video": "dATBh-IjGcc",
+    "videoTitle": "د. مايـور كوشيك · Perio Subharti · 2022",
+    "year": 2022
+   },
+   {
+    "number": 12,
+    "section": "تطبيقات الليزر في إزالة التصبغات",
+    "title": "تخطيط جلسة الليزر ومتابعة مراحل الإجراء",
+    "keywords": "laser depigmentation",
+    "goal": "Mobader DDS · 2021",
+    "video": "zQ3IhyhrSVw",
+    "videoTitle": "Mobader DDS · 2021",
+    "year": 2021
+   },
+   {
+    "number": 13,
+    "section": "تطبيقات الليزر في إزالة التصبغات",
+    "title": "إزالة التصبغ بليزر الدايود",
+    "keywords": "diode laser ديود",
+    "goal": "د. أنور العبد الله · 2024",
+    "video": "GkUjGZR-D8I",
+    "videoTitle": "د. أنور العبد الله · 2024",
+    "year": 2024
+   },
+   {
+    "number": 14,
+    "section": "تطبيقات الليزر في إزالة التصبغات",
+    "title": "تقنية PerioLase ومشاهدة إزالة التصبغ",
+    "keywords": "MVP-7 Nd:YAG",
+    "goal": "د. ييتا مكولوم · 2022  ·  Allen Honigman · PerioLase · 2017",
+    "video": "fG_FrqwhV6U",
+    "videoTitle": "د. ييتا مكولوم · 2022",
+    "year": 2022,
+    "option": "شرح الجهاز",
+    "alternative": {
+     "video": "bRYrpdxbawc",
+     "videoTitle": "Allen Honigman · PerioLase · 2017",
+     "year": 2017,
+     "option": "التطبيق السريري"
+    }
+   },
+   {
+    "number": 15,
+    "section": "تطبيقات الليزر في إزالة التصبغات",
+    "title": "تطبيق تقنية Waterlase على اللثة المصطبغة",
+    "keywords": "waterlase erbium إربيوم",
+    "goal": "Dr. Drama · 2809TV · 2021 · عرض كوري",
+    "video": "Lb-WU2QLpn4",
+    "videoTitle": "Dr. Drama · 2809TV · 2021",
+    "year": 2021
+   },
+   {
+    "number": 16,
+    "section": "حالات تجميلية ومتابعة النتائج",
+    "title": "الجمع بين تعديل حافة اللثة وإزالة التصبغات",
+    "keywords": "قص اللثة تطويل التاج توريد اللثة gingivectomy",
+    "goal": "د. إيمان نزال · 2019",
+    "video": "cyjVwSgwIUk",
+    "videoTitle": "د. إيمان نزال · 2019",
+    "year": 2019
+   },
+   {
+    "number": 17,
+    "section": "حالات تجميلية ومتابعة النتائج",
+    "title": "تقييم النتيجة بالصور والعناية بعد الإجراء",
+    "keywords": "postoperative before after شفاء",
+    "goal": "د. جوزيف نيميث · 2023  ·  FMS Dental · Dr. Preeti · 2026 · 2:00–3:43",
+    "video": "Iosf4TbeRvM",
+    "videoTitle": "د. جوزيف نيميث · 2023",
+    "year": 2023,
+    "option": "قبل العلاج وبعده",
+    "alternative": {
+     "video": "R69SMFUwVs4",
+     "videoTitle": "FMS Dental · Dr. Preeti · 2026 · 2:00–3:43",
+     "year": 2026,
+     "option": "النتائج والعناية",
+     "start": 120,
+     "end": 223
+    }
+   },
+   {
+    "number": 18,
+    "section": "حالات تجميلية ومتابعة النتائج",
+    "title": "عودة التصبغ وتأثير التدخين وحدود النتيجة التجميلية",
+    "keywords": "relapse recurrence repigmentation نكس",
+    "goal": "د. محمد زاهد قازاندي · 2026 · 1:07–4:36",
+    "video": "vEwrGK9n4i4",
+    "videoTitle": "د. محمد زاهد قازاندي · 2026 · 1:07–4:36",
+    "year": 2026,
+    "start": 67,
+    "end": 276
+   }
+  ],
+  "hasTracks": true
  }
 };

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b2b">
-<meta name="description" content="أكاديمية طب الأسنان الرقمي: دروس عربية مبسطة خطوة بخطوة في 3Shape Implant Studio وexoplan وDentalCAD Smile Creator وexocad DentalCAD وتصميم بارات الزرعات وVisagiSmile وقراءة CBCT والخياطة الجراحية وعلاج الجذور بالروتاري.">
+<meta name="description" content="أكاديمية طب الأسنان الرقمي: دروس عربية مبسطة خطوة بخطوة في 3Shape Implant Studio وexoplan وDentalCAD Smile Creator وexocad DentalCAD وتصميم بارات الزرعات وVisagiSmile وقراءة CBCT والخياطة الجراحية وعلاج الجذور بالروتاري وتبييض الأسنان وإزالة تصبغات اللثة.">
 <script>
 // Capture the install offer before loading the course catalogue and media.
 let installOffer=null;
@@ -455,6 +455,16 @@ dialog::backdrop{background:#051c20b8;backdrop-filter:blur(6px)}
 }
 </style>
 <style>
+#clinicalText{background:#102e34;color:white;padding:12px 16px;line-height:1.75;font-weight:600;text-align:center;border-radius:12px;margin-top:10px;white-space:pre-line}
+@media(min-width:961px){
+ .cards{display:flex;flex-wrap:wrap}
+ .cards .card{flex:1 1 calc((100% - 48px)/3);min-width:0}
+ .cards .cover{max-height:clamp(180px,18vw,330px)}
+}
+@media(min-width:621px) and (max-width:960px){
+ .cards .card:last-child:nth-child(odd):not([hidden]){grid-column:1/-1}
+ .cards .card:last-child:nth-child(odd) .cover{max-height:255px}
+}
 .screening{max-width:940px;margin:auto}
 .screening h1{font-size:clamp(1.35rem,2.5vw,1.92rem);line-height:1.45;margin:6px 0 18px}
 .screening iframe{display:block;width:100%;aspect-ratio:16/9;border:none;border-radius:15px;background:#102b2b}
@@ -470,7 +480,7 @@ dialog::backdrop{background:#051c20b8;backdrop-filter:blur(6px)}
  .filters{display:flex;justify-content:start;gap:4px;flex-wrap:wrap}
  .filters button{background:#e9f1ed;padding-inline:12px}
  .dots{max-width:95%;right:12px}
- .dots .dot{width:24px}
+ .dots .dot{width:clamp(16px,6vw,24px);min-width:0}
  .dot[aria-pressed=true]:before{width:20px}
 
 }
@@ -788,9 +798,9 @@ dialog::backdrop{background:#051c20b8;backdrop-filter:blur(6px)}
 })();
 </script>
 <script src="./player.js?v=46"></script><div class="toast" id="toast" tabindex="-1" role="status" aria-live="polite"></div><a class="whatsapp-float" href="https://wa.me/967773323161" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب" title="تواصل معنا عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.1A12.6 12.6 0 0 0 5.2 22.2L3.5 28.5l6.5-1.7A12.7 12.7 0 1 0 16 3.1Zm0 22.9c-2 0-4-.5-5.7-1.6l-.4-.2-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26Zm5.7-7.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.4 8.4 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11.5 11.5 0 0 0 4.4 3.8c.6.2 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg></a>
-<script src="./clinical.js?v=43"></script>
+<script src="./clinical.js?v=47"></script>
 <script src="./az-ar.js?v=46"></script>
-<script src="./control.js?v=46"></script>
+<script src="./control.js?v=47"></script>
 <script src="./azizi.js?v=46"></script>
 <script>
 const courses={
@@ -855,6 +865,7 @@ for(const [id,item] of Object.entries(clinics)){
 const courseNumber=k=>courses[k].num||keys.indexOf(k)+1;
 function movieLinks(l){
  const params=new URLSearchParams({hl:'ar',playsinline:1,rel:0,cc_lang_pref:'ar',cc_load_policy:1});
+ if(directory.subtitles(l.video)?.length){params.set('enablejsapi','1');params.set('origin',location.origin);params.delete('cc_load_policy')}
  if(l.start)params.set('start',l.start);
  if(l.end)params.set('end',l.end);
  const src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(l.video)+'?'+params;
@@ -866,7 +877,33 @@ function videoOptions(l){
  return `<div class="video-options" role="group" aria-label="اختر فيديو الدرس">${[l,l.alternative].map((v,i)=>
   `<button aria-pressed="${i===0}" aria-controls="clinicalPlayer"><span>${esc(v.option)}</span><bdi>${esc(v.year)}</bdi></button>`).join('')}</div>`;
 }
+let clearClinicalTrack=()=>{};
+function syncClinicalTrack(source){
+ clearClinicalTrack();
+ const textBox=$('#clinicalText'),frame=$('#clinicalPlayer');
+ const rows=directory.subtitles(source.video);
+ if(!textBox||!rows?.length)return;
+ let closed=false,timer,player;
+ clearClinicalTrack=()=>{
+  closed=true;clearInterval(timer);textBox.textContent='';textBox.hidden=true;
+  if(!frame.isConnected)player?.destroy?.();
+  clearClinicalTrack=()=>{}
+ };
+ window.academyYT().then(YT=>{
+  if(closed||!frame.isConnected)return;
+  player=new YT.Player(frame,{events:{onReady:({target})=>{
+   if(closed)return;
+   timer=setInterval(()=>{
+    const now=target.getCurrentTime();
+    const row=rows.findLast(([start,,end])=>start<=now&&end>now);
+    const next=now<(source.start||0)||now>=(source.end||Infinity)?'':row?.[1]||'';
+    if(textBox.textContent!==next){textBox.textContent=next;textBox.hidden=!next}
+   },120)
+  }}})
+ }).catch(()=>{if(!closed)showToast('تعذّر تحميل الترجمة المتزامنة')})
+}
 function setupVideoOptions(l){
+ syncClinicalTrack(l);
  if(!l.alternative)return;
  const options=main.querySelectorAll('.video-options button');
  options.forEach((btn,i)=>btn.onclick=()=>{
@@ -879,6 +916,7 @@ function setupVideoOptions(l){
   frame.title=l.title+' · '+choice.option;
   frame.src=src;
   oldFrame.replaceWith(frame);
+  syncClinicalTrack(choice);
   $('.clip-meta a').href=direct;
   $('.clip-meta bdi').textContent=choice.videoTitle;
   options.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
@@ -890,6 +928,7 @@ function movie(c,l){
  <h1>${esc(l.title)}</h1>
  ${videoOptions(l)}
  <iframe id="clinicalPlayer" src="${esc(src)}" title="${esc(l.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <div id="clinicalText" dir="rtl" hidden></div>
  <div class="clip-meta"><bdi>${esc(l.videoTitle)}</bdi><button id="ccHelp"><svg aria-hidden="true" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="22" height="16" rx="4"/><path d="M10 8a3 3 0 1 0 0 4m9-4a3 3 0 1 0 0 4"/></svg>خيارات الترجمة</button><a href="${esc(direct)}" target="_blank" rel="noopener">فتح في نافذة مستقلة</a></div>`;
 }
 const keys=Object.keys(courses),main=$('#main'),panel=$('#panel'),body=$('#panelBody');
@@ -907,9 +946,11 @@ const pitch=[
  ['كيف يتغيّر شكل الابتسامة؟','جرّب تحريك خط المنتصف وتعديل طول القواطع واستدارة زواياها في تمرين VisagiSmile التفاعلي.'],
  ['اقرأ المقاطع من ثلاث زوايا','تتبّع مسار القنوات وراجع علاقة جذور الأسنان بالبنى المجاورة على عارض CBCT.'],
  ['اختر الغرزة المناسبة','شاهد بالفيديو كيف تختلف الغرزة المتقطعة عن المستمرة والفراشية، وتابع طريقة تثبيت العقدة.'],
- ['من التشخيص إلى حشو القنوات','شاهد مراحل العزل وتحضير القنوات بالروتاري والإرواء والحشو، ثم تابع حالات إعادة المعالجة.']
+ ['من التشخيص إلى حشو القنوات','شاهد مراحل العزل وتحضير القنوات بالروتاري والإرواء والحشو، ثم تابع حالات إعادة المعالجة.'],
+ ['أيّ نوع من التبييض يناسب الحالة؟','قارن درجة اللون قبل العلاج وبعده، وشاهد تطبيق القوالب والتبييض داخل العيادة، ثم تابع حالات تغيّر لون سنّ واحد.'],
+ ['من تشخيص التصبّغ إلى متابعة النتيجة','ابدأ بتمييز أسباب تغيّر لون اللثة، ثم قارن مشاهد التقشير والجراحة الكهربائية والليزر وناقش عودة التصبّغ.']
 ];
-const groups=['الكل','زراعة الأسنان','تصميم الابتسامة','التركيبات','المهارات السريرية'],categories=[1,1,2,3,3,2,4,4,4];
+const groups=['الكل','زراعة الأسنان','تصميم الابتسامة','التركيبات','المهارات السريرية'],categories=[1,1,2,3,3,2,4,4,4,4,4];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 const progressKey='dd-academy-progress',completed={},stored=load(progressKey,{});
@@ -997,7 +1038,7 @@ const material=k=>k==='bars'?barMaterial:k==='visagi'?courses[k].material:'';
 const normalize=s=>s.toLowerCase().replace(/[ً-ٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
 const matches=(k,i,term)=>{
  const l=courses[k].lessons[i];
- const hay=normalize([l.section,l.unit==='apex'?'محدد الذروة الإلكتروني أجهزة تحديد الطول العامل ايبكس لوكيتور working length determination':'',l.title,l.goal,label(k),l.alternative?.videoTitle||'',l.videoTitle||'',l.pdfTitle||'',i+1].join(' '));
+ const hay=normalize([l.section,l.unit==='apex'?'محدد الذروة الإلكتروني أجهزة تحديد الطول العامل ايبكس لوكيتور working length determination':'',l.title,l.goal,label(k),clinics[k]?.title||"",l.keywords||"",l.alternative?.videoTitle||'',l.videoTitle||'',l.pdfTitle||'',i+1].join(' '));
  return normalize(term).split(/\s+/).every(t=>hay.includes(t))
 };
 const findField=(id,txt)=>`<label class="find">${icon('search')}<input type="search" id="${id}" placeholder="${txt}" aria-label="${txt}" autocomplete="off"></label>`;
@@ -1209,6 +1250,7 @@ function route(){
  if(!directory.ready())return;
  apexIndexes=allApex.filter(i=>rule('rotary',i)!=='hidden');
  azizi.sync();
+ clearClinicalTrack();
  window.azArabic?.clear();
  const [path,no]=location.hash.slice(1).split('/'),k=keys.find(id=>slug(id)===path);
  const slot=k&&/^\d+$/.test(no)?Number(no)-1:-1;
