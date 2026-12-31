@@ -1,6 +1,13 @@
-const CACHE='digital-dentistry-academy-v42';
-const CORE=["./clinical.js?v=42", "./assets/cbct.svg", "./assets/sutures.svg", "./assets/rotary.svg",'./assets/visagismile-workbook-ar.pdf','./bars.js?v=31','./assets/bar-bridge.svg','./assets/implant-bar-workbook-ar.pdf','./player.css','./player.js?v=41','./captions.js','./','./index.html','./manifest.webmanifest','./assets/digital-dentistry-icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/implant-studio-learning.png','./assets/exoplan-guide-learning.png','./assets/dentalcad-smile-learning.png','./assets/digital-smile-design.png','./assets/exocad-logo.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
+const CACHE='digital-dentistry-academy-v43';
+const CORE=["./clinical.js?v=43", "./assets/cbct.svg", "./assets/sutures.svg", "./assets/rotary.svg",'./assets/visagismile-workbook-ar.pdf','./bars.js?v=31','./assets/bar-bridge.svg','./assets/implant-bar-workbook-ar.pdf','./player.css','./player.js?v=41','./captions.js','./','./index.html','./manifest.webmanifest','./assets/digital-dentistry-icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/implant-studio-learning.png','./assets/exoplan-guide-learning.png','./assets/dentalcad-smile-learning.png','./assets/digital-smile-design.png','./assets/exocad-logo.png'];
+// Optional covers and worksheets must not block installation of the app shell.
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  const optional=path=>path.startsWith('./assets/')&&!path.includes('icon');
+  await cache.addAll(CORE.filter(path=>!optional(path)));
+  await Promise.allSettled(CORE.filter(optional).map(path=>cache.add(path)));
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('digital-dentistry-academy-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch', event => {
   const request = event.request;

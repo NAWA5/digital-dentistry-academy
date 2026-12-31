@@ -351,7 +351,17 @@ window.clinicalCourses={
     "title": "أجيال محددات الذروة والفروق بينها",
     "video": "K_0slZ6d-AU",
     "videoTitle": "عمّار أشرف · 2024",
-    "goal": "عمّار أشرف · 2024"
+    "goal": "عمّار أشرف · 2024",
+    "option": "الشرح العربي",
+    "year": 2024,
+    "alternative": {
+     "video": "9yrapCr_ypo",
+     "videoTitle": "Medi Study Go · 2024 · 2:33–5:16",
+     "option": "الشرح الإنجليزي",
+     "year": 2024,
+     "start": 153,
+     "end": 316
+    }
    },
    {
     "number": 64,
@@ -389,7 +399,15 @@ window.clinicalCourses={
     "title": "عرض عملي لاستخدام محدد الذروة وقياس طول القناة",
     "video": "BuU7vGTSmg0",
     "videoTitle": "د. محمود النجار · The Good Dentist · 2024",
-    "goal": "د. محمود النجار · The Good Dentist · 2024"
+    "goal": "د. محمود النجار · The Good Dentist · 2024",
+    "option": "الشرح العربي",
+    "year": 2024,
+    "alternative": {
+     "video": "CmpHfJAffno",
+     "videoTitle": "Dr. Ferris Nazeri · 2026",
+     "option": "الشرح الإنجليزي",
+     "year": 2026
+    }
    },
    {
     "number": 68,
@@ -416,7 +434,17 @@ window.clinicalCourses={
     "title": "لماذا تتذبذب القراءة في بعض القنوات؟",
     "video": "ti1QQeqPNtE",
     "videoTitle": "طب الأسنان مباشر · 2025",
-    "goal": "طب الأسنان مباشر · 2025"
+    "goal": "طب الأسنان مباشر · 2025",
+    "option": "الشرح العربي",
+    "year": 2025,
+    "alternative": {
+     "video": "M2z8Dl_g4XY",
+     "videoTitle": "Protrusive Dental Podcast · 2025 · 33:07–37:07",
+     "option": "الشرح الإنجليزي",
+     "year": 2025,
+     "start": 1987,
+     "end": 2227
+    }
    },
    {
     "number": 71,
