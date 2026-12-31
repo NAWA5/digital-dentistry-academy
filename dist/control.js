@@ -53,7 +53,7 @@ window.directory=(()=>{
  }
  function draw(){
   const az=group==='azizi';
-  const lessons=az?azizi.lessons.map(l=>[l.id,l.name,l.videos]):courses[group].lessons.map((l,i)=>[stableIndex(group,i)+1,l.title,clinics[group]?.hasTracks?[l.video,l.alternative?.video].filter(Boolean):undefined]);
+  const lessons=az?azizi.lessons.map(l=>[l.id,l.name,l.videos]):courses[group].lessons.map((l,i)=>[stableIndex(group,i)+1,l.title,clinics[group]?.hasTracks?[...new Set([l.video,l.alternative?.video].filter(Boolean))]:undefined]);
   q('.ac-editor').innerHTML='<div class="ac-line ac-parent"><strong>'+esc(title(group))+'</strong>'+select(group,title(group))+'</div><p>الإغلاق يُبقي العنوان ظاهرًا ويمنع فتحه. الإخفاء يزيله من القوائم. حالة الكورس تسري على كل دروسه.</p><div class="ac-tools"><input type="search" placeholder="ابحث في الدروس" aria-label="البحث في الدروس"><button data-bulk="closed">إغلاق الكل</button><button data-bulk="open">فتح الكل</button></div><div class="ac-list">'+lessons.map(([id,name,videos])=>{
    const slots=videos?.filter(v=>!azArabic.native(v));
    const uploads=slots?.map((vid,j)=>{
