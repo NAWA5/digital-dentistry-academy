@@ -335,16 +335,6 @@ window.clinicalCourses={
     "goal": "دينتيتي · 2021"
    },
    {
-    "number": 62,
-    "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
-    "unit": "apex",
-    "title": "كيف يقيس محدد الذروة الإلكتروني موضع المبرد؟",
-    "video": "9yrapCr_ypo",
-    "videoTitle": "Medi Study Go · 2024 · 0:00–2:33",
-    "goal": "Medi Study Go · 2024 · 0:00–2:33",
-    "end": 153
-   },
-   {
     "number": 63,
     "section": "Electronic Apex Locators – From Basics to Clinical Mastery",
     "unit": "apex",
@@ -601,5 +591,24 @@ window.clinicalCourses={
    }
   ],
   "desc": "تابع مراحل علاج الجذور من التشخيص والعزل إلى الحشو، وتعلّم استخدام محدد الذروة الإلكتروني من خلال عروض عملية وحالات سريرية."
+ },
+ "whitening": {
+  "id": "whitening",
+  "title": "تبييض الأسنان",
+  "image": "assets/whitening.svg",
+  "label": "Teeth Whitening",
+  "num": 15,
+  "desc": "نسخة للمراجعة · لم يُعتمد الفيديو سريريًا بعد",
+  "lessons": [
+   {
+    "number": 1,
+    "section": "محاضرة قيد المراجعة",
+    "title": "تبييض الأسنان · متى وكيف؟",
+    "video": "SVx5RK1JgO8",
+    "videoLanguage": "ar",
+    "videoTitle": "Dentistry Online · 2020 · العربية الأصلية · 1:17:30",
+    "goal": "د. كارينا مهنا زغيب · 2020 · 1:17:30"
+   }
+  ]
  }
 };
