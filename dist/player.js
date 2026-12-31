@@ -52,6 +52,8 @@
     return api;
   }
 
+  window.academyYT = youtube;
+
   function render(time, rows) {
     let lo = 0, hi = rows.length;
     while (lo < hi) {
