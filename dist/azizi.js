@@ -176,7 +176,7 @@ function lesson(main,l){
  <div class="az-meta"><span id="az-by"></span><a id="az-yt" target="_blank" rel="noopener">فتح الفيديو خارجيًا ↗</a></div></div>
  <div class="az-notes"><small>العزيزي &nbsp; / &nbsp; الوحدة ${pad(l.u.num)}</small>
  <h1>${l.name}</h1><div class="az-tools">${info}</div><p>${l.goal}</p>
- ${l.videos.length>1?`<div class="az-alt">${l.videos.map((id,i)=>`<button data-az-video="${i}">${icon('play')}${i?'عرض الشركة':'الشرح العربي'}</button>`).join('')}</div>`:''}
+ ${l.videos.length>1?`<div class="choose-source">اختر أحد فيديوهَي الدرس</div><div class="az-alt">${l.videos.map((id,i)=>`<button data-az-video="${i}"><span>${icon('play')} فيديو ${i?'٢':'١'}</span>${i?'عرض الشركة':'الشرح العربي'}</button>`).join('')}</div>`:''}
  <button class="az-btn" id="az-mark"></button><div id="az-total" role="status"></div></div></article>`;
  function choose(i){
  const id=l.videos[i];

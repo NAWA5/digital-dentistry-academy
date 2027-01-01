@@ -1003,33 +1003,35 @@ window.clinicalCourses={
      "option": "مقدمة في التصبغات",
      "start": 30,
      "end": 120
-    }
+    },
+    "videoLanguage": "ar"
    },
    {
     "number": 2,
     "section": "تشخيص التصبغات قبل التدخل التجميلي",
     "title": "الفحص السريري للتصبغ الموضعي والتصبغ المنتشر",
     "keywords": "focal diffuse oral medicine",
-    "goal": "د. وضّاح الحاج · 2025  ·  Medi Study Go · 2025 · 0:22–3:24",
+    "goal": "د. وضّاح الحاج · 2025  ·  د. ستيفن روث · 2023 · 1:16–5:17",
     "video": "iCF8qn-CIhE",
     "videoTitle": "د. وضّاح الحاج · 2025",
     "year": 2025,
     "option": "محاضرة طب الفم",
     "alternative": {
-     "video": "FCWEIz1ym6M",
-     "videoTitle": "Medi Study Go · 2025 · 0:22–3:24",
-     "year": 2025,
-     "option": "مسار التشخيص",
-     "start": 22,
-     "end": 204
-    }
+     "video": "yflSpO9q0Wg",
+     "videoTitle": "د. ستيفن روث · 2023 · 1:16–5:17",
+     "year": 2023,
+     "option": "مقارنة الآفات المصطبغة",
+     "start": 76,
+     "end": 317
+    },
+    "videoLanguage": "ar"
    },
    {
     "number": 3,
     "section": "تشخيص التصبغات قبل التدخل التجميلي",
     "title": "تأثير الأدوية والتدخين والالتهابات في لون اللثة",
     "keywords": "medication smoker melanosis",
-    "goal": "د. ستيفن روث · 2023 · 5:17–11:19  ·  Medi Study Go · 2025 · 3:24–5:02",
+    "goal": "د. ستيفن روث · 2023 · 5:17–11:19  ·  د. بريتي · 2026 · 0:33–1:22",
     "video": "yflSpO9q0Wg",
     "videoTitle": "د. ستيفن روث · 2023 · 5:17–11:19",
     "year": 2023,
@@ -1037,12 +1039,12 @@ window.clinicalCourses={
     "start": 317,
     "end": 679,
     "alternative": {
-     "video": "FCWEIz1ym6M",
-     "videoTitle": "Medi Study Go · 2025 · 3:24–5:02",
-     "year": 2025,
-     "option": "مراجعة التاريخ المرضي",
-     "start": 204,
-     "end": 302
+     "video": "R69SMFUwVs4",
+     "videoTitle": "د. بريتي · 2026 · 0:33–1:22",
+     "year": 2026,
+     "option": "مراجعة سريعة لعوامل التصبغ",
+     "start": 33,
+     "end": 82
     }
    },
    {
@@ -1050,18 +1052,19 @@ window.clinicalCourses={
     "section": "تشخيص التصبغات قبل التدخل التجميلي",
     "title": "التصبغات المرتبطة بأمراض جهازية",
     "keywords": "systemic pigmentation Addison أديسون",
-    "goal": "Medi Study Go · 2025 · 5:02–7:40  ·  د. وضّاح الحاج · 2025",
-    "video": "FCWEIz1ym6M",
-    "videoTitle": "Medi Study Go · 2025 · 5:02–7:40",
+    "goal": "د. وضّاح الحاج · 2025  ·  د. ستيفن روث · 2023 · 11:19–12:05",
+    "video": "kBJcfvqbbgk",
+    "videoTitle": "د. وضّاح الحاج · 2025",
     "year": 2025,
-    "option": "التشخيص التفريقي",
-    "start": 302,
-    "end": 460,
+    "option": "محاضرة أمراض الفم",
+    "videoLanguage": "ar",
     "alternative": {
-     "video": "kBJcfvqbbgk",
-     "videoTitle": "د. وضّاح الحاج · 2025",
-     "year": 2025,
-     "option": "محاضرة أمراض الفم"
+     "video": "yflSpO9q0Wg",
+     "videoTitle": "د. ستيفن روث · 2023 · 11:19–12:05",
+     "year": 2023,
+     "option": "تغيّر اللون في أديسون واليرقان",
+     "start": 679,
+     "end": 725
     }
    },
    {
@@ -1230,7 +1233,7 @@ window.clinicalCourses={
      "video": "R69SMFUwVs4",
      "videoTitle": "FMS Dental · Dr. Preeti · 2026 · 2:00–3:43",
      "year": 2026,
-     "option": "النتائج والعناية",
+     "option": "التقنيات وعودة التصبغ",
      "start": 120,
      "end": 223
     }
