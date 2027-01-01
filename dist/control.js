@@ -2,7 +2,7 @@ window.directory=(()=>{
  const host='https://digital-dentistry-academy.candyyak10.chatgpt.site';
  const endpoint=(location.origin===host?'':host)+'/api/academy';
  const modal=document.querySelector('#manage');
- let token='',catalog=null,draft,refreshing=false,group='azizi',busy=false;
+ let token='',catalog=null,draft,refreshing=false,group='shape',busy=false;
  const q=s=>modal.querySelector(s);
  const get=id=>catalog?.rules[id]||'open';
  const state=(k,id)=>!catalog?'closed':get(k)!=='open'?get(k):id==null?'open':get(k+'/'+id);
@@ -33,7 +33,7 @@ window.directory=(()=>{
    }
   }finally{refreshing=false}
  }
- const title=id=>id==='azizi'?'برنامج عملاء العزيزي':label(id);
+ const title=id=>label(id);
  const choices=[['open','مفتوح'],['closed','مغلق'],['hidden','مخفي']];
  function select(id,name,planned=false){
   return '<select aria-label="'+esc(name)+'" data-rule="'+id+'">'+choices.filter(([v])=>!planned||v!=='closed').map(([v,t])=>'<option value="'+v+'" '+((draft.rules[id]||'open')===v?'selected':'')+'>'+(planned&&v==='open'?'ظاهر':t)+'</option>').join('')+'</select>'
@@ -52,10 +52,9 @@ window.directory=(()=>{
   return rows
  }
  function draw(){
-  const az=group==='azizi';
-  const lessons=az?azizi.lessons.map(l=>[l.id,l.name,l.videos]):courses[group].lessons.map((l,i)=>[stableIndex(group,i)+1,l.title,clinics[group]?.hasTracks?[...new Set([l.video,l.alternative?.video].filter(Boolean))]:undefined]);
+  const lessons=courses[group].lessons.map((l,i)=>[stableIndex(group,i)+1,l.title,clinics[group]?.hasTracks?[...new Set([l.video,l.alternative?.video].filter(Boolean))]:undefined]);
   q('.ac-editor').innerHTML='<div class="ac-line ac-parent"><strong>'+esc(title(group))+'</strong>'+select(group,title(group))+'</div><p>الإغلاق يُبقي العنوان ظاهرًا ويمنع فتحه. الإخفاء يزيله من القوائم. حالة الكورس تسري على كل دروسه.</p><div class="ac-tools"><input type="search" placeholder="ابحث في الدروس" aria-label="البحث في الدروس"><button data-bulk="closed">إغلاق الكل</button><button data-bulk="open">فتح الكل</button></div><div class="ac-list">'+lessons.map(([id,name,videos])=>{
-   const slots=videos?.filter(v=>!azArabic.native(v));
+   const slots=videos;
    const uploads=slots?.map((vid,j)=>{
     const caption=slots.length>1?'ترجمة الفيديو '+(j+1):'ملف الترجمة';
     return '<div class="ac-file"><label>'+caption+' '+(draft.captions[vid]?'✓':'SRT / VTT')+'<input type="file" accept=".srt,.vtt" data-vid="'+vid+'"></label>'+(draft.captions[vid]?'<button data-remove="'+vid+'">إزالة</button>':'')+'</div>'
@@ -74,7 +73,7 @@ window.directory=(()=>{
  }
  function editor(){
   modal.classList.add('editing');
-  modal.innerHTML='<header><h2 id="ac-title">إدارة الأكاديمية</h2><button class="ac-exit">خروج</button></header><select class="ac-menu" aria-label="اختر الكورس أو البرنامج">'+['azizi',...keys].map(k=>'<option value="'+k+'" '+(k===group?'selected':'')+'>'+esc(title(k))+'</option>').join('')+'</select><div class="ac-editor"></div><div class="ac-bar"><div role="status">التعديلات تسري على جميع الزوّار بعد الحفظ</div><button class="primary">حفظ التغييرات</button></div>';
+  modal.innerHTML='<header><h2 id="ac-title">إدارة الأكاديمية</h2><button class="ac-exit">خروج</button></header><select class="ac-menu" aria-label="اختر الكورس">'+keys.map(k=>'<option value="'+k+'" '+(k===group?'selected':'')+'>'+esc(title(k))+'</option>').join('')+'</select><div class="ac-editor"></div><div class="ac-bar"><div role="status">التعديلات تسري على جميع الزوّار بعد الحفظ</div><button class="primary">حفظ التغييرات</button></div>';
   q('.ac-exit').onclick=()=>modal.close();
   modal.onchange=async({target:t})=>{
    if(t.matches('.ac-menu')){group=t.value;draw();return}

@@ -1,0 +1,41 @@
+#entry{display:inline-grid;place-content:center;width:36px;height:38px;padding:0;margin-inline:-10px;background:transparent;color:inherit;font:inherit;border:0;vertical-align:baseline}
+[aria-disabled=true]:is(.card,.row){opacity:.74;filter:grayscale(.66);cursor:default;transform:none}
+.ac-block{margin:6vh auto;text-align:center;padding:48px 10px}
+.ac-block a{display:inline-block;margin-top:18px;color:#00675e;text-decoration:underline}
+#manage{width:min(92vw,395px);padding:22px;max-height:94dvh;background:white;color:#152d32;font-size:1rem}
+#manage[open]{display:flex;flex-direction:column;gap:14px}
+#manage.editing{width:min(96vw,840px);height:min(94dvh,900px)}
+#manage header,.ac-bar,.ac-line,.ac-tools,.ac-file{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+#manage h2{font-size:1.36rem;margin:0}
+#manage form{display:grid;gap:12px}
+#manage input,#manage select{padding:8px 11px;min-height:44px;background:white;border:1px solid #cbd9d6;border-radius:10px;width:100%;font:inherit;color:#173f40;min-width:0}
+#manage input[type=password]{margin-top:8px}
+#manage .ac-line select{width:106px;flex-shrink:0}
+#manage select[data-rule]{color:#146761;font-weight:600}
+#manage select:has(option[value=closed]:checked){color:#994316;background:#fff6e9}
+#manage select:has(option[value=hidden]:checked){color:#55596a;background:#eceff5}
+#manage button{white-space:nowrap;min-height:42px}
+#manage button:not(.primary),.ac-file label{border:none;color:#165754;background:#eaf4f2;padding:6px 12px;border-radius:9px;font-weight:600;cursor:pointer}
+#manage .ac-exit{min-width:42px}
+#manage p,#manage [role=status]{margin:0;font-size:.93rem;line-height:1.65;color:#496263}
+#manage form [role=status]{color:#a43b29}
+.ac-editor{display:flex;min-height:0;flex-direction:column;gap:10px;flex:1}
+.ac-parent{background:#15233d;color:#fff;padding:12px 15px;border-radius:12px}
+.ac-list{overflow:auto;min-height:95px;overscroll-behavior:contain;flex:1}
+.ac-list .ac-line{padding:11px 6px;border-bottom:1px solid #dfeae9;line-height:1.65;overflow-wrap:anywhere}
+.ac-line span{color:#19726b;font-weight:700;margin-left:6px}
+.ac-file{margin-top:5px;font-size:.88rem;justify-content:flex-start}
+.ac-file label{position:relative;overflow:hidden}
+.ac-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ac-file label:focus-within{outline:2px solid teal}
+.ac-bar{border-top:1px solid #dfeae9;padding-top:12px}
+@media(max-width:600px),(max-height:560px){
+ #manage{padding:12px}
+ #manage[open],.ac-editor{gap:8px}
+ .ac-tools button{font-size:.875rem;padding:6px!important}
+ .ac-parent{padding:8px}
+ #manage .ac-line select{width:90px}
+ .ac-bar .primary{padding-inline:12px}
+ #manage.editing{max-height:97dvh;overflow:auto}
+ .ac-editor{flex:1 0 272px}
+}
