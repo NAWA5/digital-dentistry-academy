@@ -510,8 +510,14 @@ dialog::backdrop{background:#051c20b8;backdrop-filter:blur(6px)}
 .source-title{display:block;font-size:1rem;overflow-wrap:anywhere}
 .source-title bdi{opacity:.88;margin-inline-start:5px}
 #clinicalText{font-size:clamp(1.04rem,1.65vw,1.24rem);min-height:4.75em;display:grid;align-content:center;padding:10px 5%;text-wrap:pretty}
-#clinicalText details{font-size:1rem;text-align:right;max-height:42vh;overflow:auto}
-#clinicalText p{color:white}
+#clipScript{margin-top:8px;color:var(--teal);font-size:.96rem}
+#clipScript summary{font-weight:600;cursor:pointer;min-height:42px;padding:7px 0}
+#clipLines{max-height:42dvh;overflow:auto;border-radius:12px;background:#f1f7f6;padding:0 12px;color:var(--ink)}
+#clipLines p{display:flex;gap:14px;padding:10px 0;font-size:1rem;line-height:1.8;color:inherit}
+#clipLines p+p{border-top:1px solid #dbe7e4}
+#clipLines bdi{color:var(--teal);min-width:3.2em;font-variant-numeric:tabular-nums}
+#clipScript[open]+.clip-meta{margin-top:12px}
+#clipScript:not([hidden])+.clip-meta{margin-top:2px}
 #trackInfo{color:var(--teal);font-size:.9rem}
 #clipStatus{background:#fff5df;color:#6f4314;border-radius:10px;margin-bottom:10px;padding:9px 14px}
 .clip-recovery,#liveTools{display:flex;gap:8px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.9rem}
@@ -960,12 +966,22 @@ function setupVideoOptions(l){
   });
   status.textContent=reason;status.hidden=!reason;
   $('.clip-meta a').href=direct;
-  $('.clip-meta bdi').textContent=v.videoTitle;
+  $('.clip-meta bdi').textContent=v.videoTitle.replace(/(\d+:\d+–\d+:\d+)/g,'\u2066$1\u2069');
   report.href='https://wa.me/967773323161?text='+encodeURIComponent('تعذّر تشغيل '+l.title+' • '+(v.option||v.videoTitle)+'\n'+location.origin+location.pathname+location.hash+'\n'+direct);
   help.textContent=distinct?'لم يفتح؟ جرّب الفيديو الآخر':'إعادة تحميل الفيديو';
   textBox.textContent='';textBox.hidden=!track;
   info.textContent=track?track.label+' متزامنة':clipIsArabic(v)?'الصوت بالعربية':'تظهر العربية داخل المشغّل إذا أتاحها المصدر.';
-  if(track)textBox.textContent='ستظهر الترجمة هنا أثناء التشغيل';
+  const script=$('#clipScript'),lines=$('#clipLines');
+  script.hidden=!track;script.open=false;lines.innerHTML='';
+  if(track){
+   const rows=track.rows.filter(([s,,e])=>e>(v.start||0)&&s<(v.end||Infinity));
+   textBox.textContent=rows[0][0]<=(v.start||0)+1?rows[0][1]:'ستظهر الترجمة هنا أثناء التشغيل';
+   lines.innerHTML=rows.map(([s,t])=>{
+    const at=Math.max(v.start||0,Math.floor(s));
+    return '<p><bdi dir="ltr">'+Math.floor(at/60)+':'+pad(at%60)+'</bdi><span>'+esc(t)+'</span></p>'
+   }).join('');
+   lines.scrollTop=0
+  }
   let timer,watchdog,player,dead=false,started=false,failedSync=false;
   const live=!track&&!clipIsArabic(v)?window.tabArabic?.(textBox):null;
   dispose=()=>{
@@ -998,14 +1014,7 @@ function setupVideoOptions(l){
    if(dead||!track||failedSync)return;
    failedSync=true;
    textBox.textContent='تعذّرت المزامنة. يمكنك قراءة الترجمة مع توقيتها أدناه.';
-   const details=document.createElement('details'),summary=document.createElement('summary');
-   summary.textContent='قراءة الترجمة';details.append(summary);
-   for(const [s,t,e] of track.rows){
-    if(e<=(v.start||0)||s>=(v.end||Infinity))continue;
-    const p=document.createElement('p');
-    p.textContent=Math.floor(s/60)+':'+pad(Math.floor(s%60))+'  '+t;details.append(p)
-   }
-   textBox.append(details)
+   script.open=true
   }
   if(!window.academyYT)return;
   window.academyYT().then(YT=>{
@@ -1040,6 +1049,7 @@ function movie(c,l){
  <div id="clipStatus" role="status" hidden></div>
  <iframe id="clinicalPlayer" src="${esc(src)}" title="${esc(l.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
  <div id="clinicalText" dir="rtl" hidden></div>
+ <details id="clipScript" hidden><summary>قراءة الترجمة مع التوقيت</summary><div id="clipLines"></div></details>
  <div class="clip-meta"><bdi>${esc(l.videoTitle)}</bdi><span id="trackInfo"></span><a href="${esc(direct)}" target="_blank" rel="noopener">فتح في نافذة مستقلة ↗</a></div>
  <div id="liveTools" hidden><button type="button" id="translateLive">ترجمة الصوت الإنجليزي</button><span id="liveNote" role="status"></span></div>
  <div class="clip-recovery"><button type="button" id="clipSwitch"></button><a id="clipReport" target="_blank" rel="noopener">إبلاغ عن مشكلة بالفيديو</a></div>`
